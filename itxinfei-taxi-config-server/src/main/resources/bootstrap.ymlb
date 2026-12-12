@@ -12,8 +12,8 @@ spring:
     config:
       server:
         git:
-        #https://github.com/oi/online-taxi-config-profile.git
-          uri: https://github.com/oi/online-taxi-config-profile
+        # 配置仓库请使用自有仓库：https://github.com/itxinfei/itxinfei-taxi-config-profile.git
+          uri: https://github.com/itxinfei/itxinfei-taxi-config-profile
           username: 
           password: 
           #默认是秒，因为git慢

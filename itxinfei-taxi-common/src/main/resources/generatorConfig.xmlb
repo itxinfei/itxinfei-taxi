@@ -20,7 +20,7 @@
 
 		<!--我这里的driverClass="com.mysql.cj.jdbc.Driver" 中由于mysql版本问题，需要加.cj-->
 		<jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
-			connectionURL="jdbc:mysql://localhost:3306/online-taxi-three?serverTimezone=UTC"
+			connectionURL="jdbc:mysql://localhost:3306/itxinfei_taxi?serverTimezone=UTC"
 			userId="root" password="root">
 		</jdbcConnection>
 
@@ -31,7 +31,7 @@
 		<!-- 记得修改对应的包名和存放路径 -->
 		<!-- 生成模型的包名和位置 -->
 		<javaModelGenerator
-			targetPackage="com.online.taxi.dao.po" targetProject="src/main/java">
+			targetPackage="com.itxinfei.taxi.dao.po" targetProject="src/main/java">
 			<property name="enableSubPackages" value="true" />
 			<!--是否针对string类型字段在set的时候进行trim调用-->
 			<property name="trimStrings" value="true" />
@@ -45,7 +45,7 @@
 		
 		<!-- 生成DAO的包名和位置 -->
 		<javaClientGenerator type="XMLMAPPER"
-			targetPackage="com.online.taxi.dao.mapper" targetProject="src/main/java">
+			targetPackage="com.itxinfei.taxi.dao.mapper" targetProject="src/main/java">
 			<property name="enableSubPackages" value="true" />
 		</javaClientGenerator>
 		
