@@ -21,7 +21,7 @@
 
 		<!--我这里的driverClass="com.mysql.cj.jdbc.Driver" 中由于mysql版本问题，需要加.cj-->
 		<jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
-			connectionURL="jdbc:mysql://localhost:3306/online-taxi-three?serverTimezone=UTC&amp;nullCatalogMeansCurrent=true"
+			connectionURL="jdbc:mysql://localhost:3306/itxinfei-taxi-three?serverTimezone=UTC&amp;nullCatalogMeansCurrent=true"
 			userId="root" password="root">
 		</jdbcConnection>
 

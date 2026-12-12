@@ -9,7 +9,7 @@
         <relativePath/>
     </parent>
     <groupId>com.online.taxi</groupId>
-    <artifactId>online-taxi-common</artifactId>
+    <artifactId>itxinfei-taxi-common</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 

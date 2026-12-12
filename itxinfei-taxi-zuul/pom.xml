@@ -14,9 +14,9 @@
 	</parent>
 	
 	<groupId>com.online.taxi</groupId>
-	<artifactId>online-taxi-zuul</artifactId>
+	<artifactId>itxinfei-taxi-zuul</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>online-taxi-zuul</name>
+	<name>itxinfei-taxi-zuul</name>
 	<description>网关</description>
 
 	<properties>
@@ -64,7 +64,7 @@
         <!-- 引用自定义通用组件 -->
         <dependency>
             <groupId>com.online.taxi</groupId>
-            <artifactId>online-taxi-common</artifactId>
+            <artifactId>itxinfei-taxi-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 	</dependencies>

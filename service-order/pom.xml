@@ -46,7 +46,7 @@
         <!-- 引用自定义通用组件 -->
         <dependency>
             <groupId>com.online.taxi</groupId>
-            <artifactId>online-taxi-common</artifactId>
+            <artifactId>itxinfei-taxi-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <!--导入配置文件处理器，配置文件进行绑定就会有提示-->

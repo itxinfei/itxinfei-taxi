@@ -17,7 +17,7 @@ importScripts(
   "/precache-manifest.49dad7b2db872b9359d9392500c8f703.js"
 );
 
-workbox.core.setCacheNameDetails({prefix: "demo-online-taxi-h5"});
+workbox.core.setCacheNameDetails({prefix: "demo-itxinfei-taxi-h5"});
 
 /**
  * The workboxSW.precacheAndRoute() method efficiently caches and responds to

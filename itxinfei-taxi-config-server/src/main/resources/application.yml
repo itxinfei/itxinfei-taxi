@@ -12,8 +12,8 @@ spring:
       server:
         
         git:
-        #https://github.com/oi/online-taxi-config-profile.git
-          uri: https://github.com/oi/online-taxi-config-profile
+        #https://github.com/oi/itxinfei-taxi-config-profile.git
+          uri: https://github.com/oi/itxinfei-taxi-config-profile
           username: 
           password: 
                       #默认是秒，因为git慢

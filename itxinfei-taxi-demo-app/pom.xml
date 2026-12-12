@@ -13,11 +13,11 @@
 	</parent>
 
 	<groupId>com.online.taxi</groupId>
-	<artifactId>online-taxi-demo-app</artifactId>
+	<artifactId>itxinfei-taxi-demo-app</artifactId>
 	<version>0.0.1</version>
 	<packaging>jar</packaging>
-	<name>online-taxi-demo-app</name>
-	<description>online-taxi Server project for Spring Boot</description>
+	<name>itxinfei-taxi-demo-app</name>
+	<description>itxinfei-taxi Server project for Spring Boot</description>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -27,7 +27,7 @@
 	</properties>
 
 	<build>
-		<finalName>online-taxi-demo-app</finalName>
+		<finalName>itxinfei-taxi-demo-app</finalName>
 		<plugins>
 			<!-- 该插件的主要功能是进行项目的打包发布处理 -->
 			<plugin>

@@ -4,12 +4,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.online.taxi</groupId>
-    <artifactId>online-taxi-parent</artifactId>
+    <artifactId>itxinfei-taxi</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <packaging>pom</packaging>
-    <name>online-taxi-parent</name>
-    <description>online-taxi-parent</description>
+    <name>itxinfei-taxi-parent</name>
+    <description>itxinfei-taxi-parent</description>
 
     <modules>
         <!--业务层-->
@@ -27,15 +27,15 @@
         <module>service-wallet</module>
         <!--基础服务层-->
         <module>eureka</module>
-        <module>online-taxi-config-server</module>
-        <module>online-taxi-zuul</module>
+        <module>itxinfei-taxi-config-server</module>
+        <module>itxinfei-taxi-zuul</module>
         <module>hystrix-dashboard</module>
         <module>cloud-admin</module>
         <!--通用层-->
-        <module>online-taxi-common</module>
+        <module>itxinfei-taxi-common</module>
         <!--示例层-->
         <module>config-client</module>
-        <module>online-taxi-demo-app</module>
+        <module>itxinfei-taxi-demo-app</module>
         <module>service-jms-consumer</module>
         <module>service-jms-produce</module>
         <module>config-client-diy</module>

@@ -13,9 +13,9 @@
 	</parent>
 	
 	<groupId>com.online.taxi</groupId>
-	<artifactId>online-taxi-config-server</artifactId>
+	<artifactId>itxinfei-taxi-config-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>online-taxi-config-server</name>
+	<name>itxinfei-taxi-config-server</name>
 	<description>Demo project for Spring Boot</description>
 
 	<properties>
