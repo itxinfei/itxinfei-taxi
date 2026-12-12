@@ -33,9 +33,9 @@ config-client/config-client.iml
 config-client/target/
 eureka/eureka.iml
 eureka/target/
-itxinfei-taxi-common/online-taxi-common.iml
+itxinfei-taxi-common/itxinfei-taxi-common.iml
 itxinfei-taxi-common/target/
-itxinfei-taxi-demo-app/online-taxi-demo-app.iml
+itxinfei-taxi-demo-app/itxinfei-taxi-demo-app.iml
 itxinfei-taxi-demo-app/target/
 itxinfei-taxi-parent.iml
 service-jms-consumer/service-jms-consumer.iml
