@@ -22,7 +22,7 @@ server:
 
 spring:
   application:
-    name: online-taxi-zuul
+    name: itxinfei-taxi-zuul
     
   #zipkin
   zipkin:
@@ -39,7 +39,7 @@ eureka:
       defaultZone: http://root:root@eureka-7900:7900/eureka/
   instance: 
     hostname: localhost
-    instance-id: online-taxi-zuul 
+    instance-id: itxinfei-taxi-zuul 
 
 management:
   endpoints:
