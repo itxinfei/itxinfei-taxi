@@ -33,18 +33,18 @@ config-client/config-client.iml
 config-client/target/
 eureka/eureka.iml
 eureka/target/
-online-taxi-common/online-taxi-common.iml
-online-taxi-common/target/
-online-taxi-demo-app/online-taxi-demo-app.iml
-online-taxi-demo-app/target/
-online-taxi-parent.iml
+itxinfei-taxi-common/online-taxi-common.iml
+itxinfei-taxi-common/target/
+itxinfei-taxi-demo-app/online-taxi-demo-app.iml
+itxinfei-taxi-demo-app/target/
+itxinfei-taxi-parent.iml
 service-jms-consumer/service-jms-consumer.iml
 service-jms-consumer/target/
 service-jms-produce/service-jms-produce.iml
 service-jms-produce/target/
 
 # 大文件仅保留本地，不纳入版本控制
-/online-taxi-demo-app.zip
+/itxinfei-taxi-demo-app.zip
 
 # 课程资料目录仅保留本地，不纳入版本控制
 /.doc/
