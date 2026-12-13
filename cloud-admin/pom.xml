@@ -24,13 +24,13 @@
 		<dependency>
 			<groupId>de.codecentric</groupId>
 			<artifactId>spring-boot-admin-starter-server</artifactId>
-            <version>2.1.5</version>
+            <version>${spring-boot-admin.version}</version>
 		</dependency>
 		<!-- Admin 界面 -->
 		<dependency>
 			<groupId>de.codecentric</groupId>
 			<artifactId>spring-boot-admin-server-ui</artifactId>
-            <version>2.1.5</version>
+            <version>${spring-boot-admin.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.alibaba.cloud</groupId>
@@ -71,7 +71,7 @@
 		<dependency>
 			<groupId>de.codecentric</groupId>
 			<artifactId>spring-boot-admin-server</artifactId>
-			<version>2.1.5</version>
+			<version>${spring-boot-admin.version}</version>
 		</dependency>
 
 	</dependencies>
@@ -88,4 +88,5 @@
 			</plugin>
 		</plugins>
 	</build></project>
+
 
