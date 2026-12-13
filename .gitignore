@@ -51,3 +51,6 @@ service-jms-produce/target/
 target/
 *.class
 *.log
+
+!/docs/demo/
+!/docs/.nojekyll
