@@ -3,7 +3,10 @@ package com.online.taxi.common.util;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 /**
@@ -13,58 +16,45 @@ public class JwtUtil {
     /**
      * 密钥，仅服务端存储
      */
-    private static String secret = "ko346134h_we]rg3in_yip1!";
+    private static final String SECRET = "ko346134h_we]rg3in_yip1!";
+
+    private static final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
 
     /**
+     * 生成令牌
      *
-     * @param subject
+     * @param subject   主题
      * @param issueDate 签发时间
-     * @return
+     * @return 令牌
      */
     public static String createToken(String subject, Date issueDate) {
-        String compactJws = Jwts.builder()
-                .setSubject(subject)
-                .setIssuedAt(issueDate)
-                .setExpiration(new Date( System.currentTimeMillis() + 1000 * 60 * 60 * 24 * 30 ))
-                .signWith(io.jsonwebtoken.SignatureAlgorithm.HS512, secret)
+        return Jwts.builder()
+                .subject(subject)
+                .issuedAt(issueDate)
+                .expiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30))
+                .signWith(KEY)
                 .compact();
-        return compactJws;
-
     }
 
     /**
      * 解密 jwt
-     * @param token
-     * @return
-     * @throws Exception
+     *
+     * @param token 令牌
+     * @return 主题
      */
     public static String parseToken(String token) {
         try {
-            Claims claims = Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
-            if (claims != null){
+            Claims claims = Jwts.parser()
+                    .verifyWith(KEY)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+            if (claims != null) {
                 return claims.getSubject();
             }
-        }catch (ExpiredJwtException e){
-            e.printStackTrace();
+        } catch (ExpiredJwtException e) {
             System.out.println("jwt过期了");
         }
-
         return "";
     }
-
-    public static void main(String[] args) {
-        String subject = "1";
-        String token = createToken(subject,new Date());
-        System.out.println(token);
-        try {
-			Thread.sleep(10010);
-//        	Thread.sleep(100);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-        System.out.println("原始值："+parseToken(token));
-
-    }
-
 }

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import com.online.taxi.common.dto.ResponseResult;
 import com.online.taxi.passenger.feign.SmsClient;
 
-import feign.hystrix.FallbackFactory;
+import org.springframework.cloud.openfeign.FallbackFactory;
 
 @Component
 public class SmsClientFallbackFactory implements FallbackFactory<SmsClient> {
@@ -24,3 +24,4 @@ public class SmsClientFallbackFactory implements FallbackFactory<SmsClient> {
 	}
 
 }
+

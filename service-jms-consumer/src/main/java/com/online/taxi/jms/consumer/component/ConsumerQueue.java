@@ -3,9 +3,9 @@ package com.online.taxi.jms.consumer.component;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
 
-import javax.jms.JMSException;
-import javax.jms.Session;
-import javax.jms.TextMessage;
+import jakarta.jms.JMSException;
+import jakarta.jms.Session;
+import jakarta.jms.TextMessage;
 
 /**
  * 消息消費者(Queue模式)
@@ -44,3 +44,4 @@ public class ConsumerQueue {
 //        System.out.println("消費者收到的queue2报文为:"+text);
 //    }
 }
+

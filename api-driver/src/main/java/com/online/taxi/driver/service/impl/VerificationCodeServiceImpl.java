@@ -14,7 +14,7 @@ import com.online.taxi.common.dto.ResponseResult;
 import com.online.taxi.common.dto.verificationcode.VerifyCodeResponse;
 import com.online.taxi.driver.service.VerificationCodeService;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 /**
  * @author oi
  */
@@ -29,7 +29,7 @@ public class VerificationCodeServiceImpl implements VerificationCodeService {
 	@Override
 	public String getCode(String phoneNumber) {
 		String url = "http://"+SERVICE_VERIFICATION_CODE_SERVICE+"/verify-code/generate/"+ IdentityConstant.DRIVER+ "/" +phoneNumber;
-		ResponseResult result = restTemplate.exchange(url, HttpMethod.GET,new HttpEntity<Object>(null,null),ResponseResult.class).getBody();
+		ResponseResult result = restTemplate.exchange(url, HttpMethod.GET,HttpEntity.EMPTY,ResponseResult.class).getBody();
 
 		if(result.getCode()==1) {
 			JSONObject data = JSONObject.fromObject(result.getData().toString());
@@ -46,3 +46,5 @@ public class VerificationCodeServiceImpl implements VerificationCodeService {
 	}
 
 }
+
+

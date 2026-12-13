@@ -14,6 +14,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.jms.core.JmsMessagingTemplate;
 import org.springframework.stereotype.Component;
 
@@ -28,6 +29,7 @@ import java.util.Optional;
  */
 @Aspect
 @Component
+@ConditionalOnBean(JmsMessagingTemplate.class)
 @RequiredArgsConstructor
 @Slf4j
 public class SupervisionAspect {
@@ -38,7 +40,7 @@ public class SupervisionAspect {
     @NonNull
     private JmsMessagingTemplate jmsTemplate;
 
-    @Value("${government-upload.enabled}")
+    @Value("${government-upload.enabled:false}")
     private boolean isGovernmentUploadEnabled;
 
     /**

@@ -8,7 +8,6 @@ spring:
     name: service-wallet
 
 #注册中心
-eureka: 
 #  server:
 #    enable-self-preservation: false       #关闭保护机制
 #    eviction-interval-timer-in-ms: 2000   #剔除失效服务间隔,单位毫秒
@@ -41,3 +40,17 @@ management:
   endpoint:
     health:
       show-details: ALWAYS
+
+---
+# Nacos 注册中心（统一 192.168.20.88）
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+
+

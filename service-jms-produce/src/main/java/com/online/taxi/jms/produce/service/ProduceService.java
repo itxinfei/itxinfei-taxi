@@ -1,6 +1,6 @@
 package com.online.taxi.jms.produce.service;
 
-import javax.jms.Destination;
+import jakarta.jms.Destination;
 
 /**
  * @author oi
@@ -12,3 +12,4 @@ public interface ProduceService {
      */
     public void send(Destination destination, String message);
 }
+

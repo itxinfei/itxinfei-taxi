@@ -1,0 +1,97 @@
+server:
+  port: 9100
+
+spring:
+  application:
+    name: itxinfei-taxi-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOriginPatterns: "*"
+                allowedHeaders: "*"
+                allowedMethods: "*"
+                allowCredentials: true
+                maxAge: 18000
+          routes:
+            - id: api-passenger
+              uri: lb://api-passenger
+              predicates:
+                - Path=/api-passenger/**
+              filters:
+                - StripPrefix=0
+            - id: api-driver
+              uri: lb://api-driver
+              predicates:
+                - Path=/api-driver/**
+            - id: api-listen-order
+              uri: lb://api-listen-order
+              predicates:
+                - Path=/api-listen-order/**
+            - id: service-order
+              uri: lb://service-order
+              predicates:
+                - Path=/service-order/**
+            - id: service-order-dispatch
+              uri: lb://service-order-dispatch
+              predicates:
+                - Path=/service-order-dispatch/**
+            - id: service-passenger-user
+              uri: lb://service-passenger-user
+              predicates:
+                - Path=/service-passenger-user/**
+            - id: service-sms
+              uri: lb://service-sms
+              predicates:
+                - Path=/service-sms/**
+            - id: service-valuation
+              uri: lb://service-valuation
+              predicates:
+                - Path=/service-valuation/**
+            - id: service-verification-code
+              uri: lb://service-verification-code
+              predicates:
+                - Path=/service-verification-code/**
+            - id: service-wallet
+              uri: lb://service-wallet
+              predicates:
+                - Path=/service-wallet/**
+            - id: service-map
+              uri: lb://service-map
+              predicates:
+                - Path=/service-map/**
+            - id: service-payment
+              uri: lb://service-payment
+              predicates:
+                - Path=/service-payment/**
+            - id: service-app-update
+              uri: lb://service-app-update
+              predicates:
+                - Path=/service-app-update/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info
+    org.springframework.web: info

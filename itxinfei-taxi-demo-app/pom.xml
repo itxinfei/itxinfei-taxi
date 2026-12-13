@@ -5,12 +5,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.1.7.RELEASE</version>
-		<relativePath/> <!-- lookup parent from repository -->
-	</parent>
+	    <parent>
+        <groupId>com.online.taxi</groupId>
+        <artifactId>itxinfei-taxi</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
 
 	<groupId>com.online.taxi</groupId>
 	<artifactId>itxinfei-taxi-demo-app</artifactId>
@@ -22,8 +22,6 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<java.version>1.8</java.version>
-		<spring-cloud.version>Finchley.SR2</spring-cloud.version>
 	</properties>
 
 	<build>
@@ -44,17 +42,6 @@
 	</build>
 
 	<!-- SpringClould配置 -->
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>${spring-cloud.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
 
 	<!-- +++++++++++++++++++++++++++++++相关依赖-以下+++++++++++++++++++++++++++++++ -->
 	<dependencies>
@@ -73,9 +60,10 @@
 		</dependency>
 		<!-- jstl JSP标准标签库 -->
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>jstl</artifactId>
-		</dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>3.0.1</version>
+        </dependency>
 		<!-- 返回jsp页面还需要这个依赖 -->
 		<dependency>
 			<groupId>org.apache.tomcat.embed</groupId>
@@ -85,7 +73,6 @@
 		<dependency>
 			<groupId>net.sf.json-lib</groupId>
 			<artifactId>json-lib</artifactId>
-			<version>2.3</version>
 			<classifier>jdk15</classifier>
 		</dependency>
 		<dependency>
@@ -96,3 +83,4 @@
 	</dependencies>
 	<!-- +++++++++++++++++++++++++++++++相关依赖-以上+++++++++++++++++++++++++++++++ -->
 </project>
+

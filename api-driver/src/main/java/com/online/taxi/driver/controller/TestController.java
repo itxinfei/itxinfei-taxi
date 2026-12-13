@@ -1,6 +1,6 @@
 package com.online.taxi.driver.controller;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -62,3 +62,4 @@ public class TestController {
 	}
 	
 }
+

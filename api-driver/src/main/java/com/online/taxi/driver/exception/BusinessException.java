@@ -1,8 +1,6 @@
 package com.online.taxi.driver.exception;
 
-import com.netflix.hystrix.exception.HystrixBadRequestException;
-
-public class BusinessException extends HystrixBadRequestException {
+public class BusinessException extends RuntimeException {
 	
 	private String message;
 	
@@ -17,3 +15,4 @@ public class BusinessException extends HystrixBadRequestException {
 	private static final long serialVersionUID = 1L;
 	
 }
+

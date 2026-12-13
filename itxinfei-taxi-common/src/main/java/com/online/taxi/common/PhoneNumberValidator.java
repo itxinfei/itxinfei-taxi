@@ -3,8 +3,8 @@ package com.online.taxi.common;
 import com.online.taxi.common.validation.PhoneNumberValidation;
 import org.apache.commons.lang.StringUtils;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 /**
@@ -77,3 +77,4 @@ public class PhoneNumberValidator implements ConstraintValidator<PhoneNumberVali
 
     }
 }
+

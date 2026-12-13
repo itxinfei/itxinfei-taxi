@@ -1,14 +1,14 @@
 package com.online.taxi.common.util;
 
-import com.aliyun.oss.OSSClient;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.model.ObjectMetadata;
 import com.online.taxi.common.dto.phone.response.OssBaseResponse;
 import net.sf.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.Base64Utils;
+import java.util.Base64;
 import org.springframework.util.DigestUtils;
-import org.springframework.util.StringUtils;
 
 import java.io.*;
 
@@ -28,14 +28,14 @@ public class OssFileUploadService {
         String fileUrl = "";
 
         ByteArrayInputStream byteArrayInput = null;
-        OSSClient client = null;
+        OSS client = null;
         try {
             // 文件为空错误
             if (null == input) {
                 response.setStatus(1);
                 return response;
             }
-            byte[] decodeInput = Base64Utils.decodeFromString(input);
+            byte[] decodeInput = Base64.getDecoder().decode(input);
             String imgType = "";
             int length = decodeInput.length;
             if (length == 0) {
@@ -47,12 +47,12 @@ public class OssFileUploadService {
             } catch (IOException e) {
             }
 
-            if (StringUtils.isEmpty(imgType)) {
+            if (imgType == null || imgType.isEmpty()) {
                 response.setStatus(2);
                 return response;
             }
 
-            client = new OSSClient(ossConfig.getEndpoint(), ossConfig.getAccessid(), ossConfig.getAccesskey());
+            client = new OSSClientBuilder().build(ossConfig.getEndpoint(), ossConfig.getAccessid(), ossConfig.getAccesskey());
             String prefix = DigestUtils.md5DigestAsHex(decodeInput);
             String key = (folder == null ? "" : (folder + "/")) + prefix + imgType;
             // 判断文件是否存在，文件存在直接返回文件URL
@@ -61,7 +61,7 @@ public class OssFileUploadService {
             } else {
                 ObjectMetadata metadata = new ObjectMetadata();
                 metadata.setContentLength(length);
-                metadata.setContentType(StringUtils.replace("image/{imgType}", "{imgType}", imgType.substring(1, imgType.length())));
+                metadata.setContentType("image/" + imgType.substring(1));
 
                 byteArrayInput = new ByteArrayInputStream(decodeInput);
                 client.putObject(ossConfig.getBucket(), key, byteArrayInput, metadata);
@@ -178,7 +178,7 @@ public class OssFileUploadService {
      */
     public OssBaseResponse uploadFileToOss(String targetFile, File fileNamePath, String filename) {
         OssBaseResponse response = new OssBaseResponse();
-        OSSClient ossClient = new OSSClient(ossConfig.getEndpoint(), ossConfig.getAccessid(), ossConfig.getAccesskey());
+        OSS ossClient = new OSSClientBuilder().build(ossConfig.getEndpoint(), ossConfig.getAccessid(), ossConfig.getAccesskey());
         boolean exists = ossClient.doesBucketExist(ossConfig.getBucket());
         if (!exists) {
             response.setStatus(1);
@@ -198,3 +198,5 @@ public class OssFileUploadService {
         return response;
     }
 }
+
+

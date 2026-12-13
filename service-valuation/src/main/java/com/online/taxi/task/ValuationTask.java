@@ -24,7 +24,6 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -123,7 +122,7 @@ public class ValuationTask {
         rulePrice.setBeyondDistance(PriceHelper.subtract(rulePrice.getTotalDistance(), rulePrice.getBeyondStartKilo()).doubleValue());
         rulePrice.setBeyondPrice(PriceHelper.multiply(rulePrice.getBeyondPerKiloPrice(), rulePrice.getBeyondDistance()));
 
-        return new AsyncResult<>(rulePrice).completable();
+        return CompletableFuture.completedFuture(rulePrice);
     }
 
     /**
@@ -164,7 +163,7 @@ public class ValuationTask {
             return detail;
         }).collect(Collectors.toList());
 
-        return new AsyncResult<>(details).completable();
+        return CompletableFuture.completedFuture(details);
     }
 
     /**
@@ -324,3 +323,4 @@ public class ValuationTask {
         return unit;
     }
 }
+

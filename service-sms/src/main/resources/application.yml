@@ -8,39 +8,21 @@ spring:
     name: service-sms
     #数据库连接配置
   datasource:
-    #配置当前使用的数据源的操作类型
     type: com.alibaba.druid.pool.DruidDataSource
-    #配置MySQL的驱动程序类
     driver-class-name: com.mysql.cj.jdbc.Driver
-    #数据库连接地址
-    url: jdbc:mysql://localhost:3306/itxinfei_taxi_three?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
-    #数据库连接用户名
-    username: root
-    #数据库连接密码
-    password: root
-    #进行数据库连接池的配置
-    dbcp2:
-      #初始化提供的连接数
+    url: jdbc:mysql://${MYSQL_HOST:192.168.20.88}:${MYSQL_PORT:3306}/itxinfei_taxi_three?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+    druid:
       initial-size: 5
-      #数据库连接池的最小维持连接数
       min-idle: 5
-      #最大的连接数
-      max-total: 5
-      #等待连接获取的最大超时时间
-      max-wait-millis: 200
+      max-active: 20
+      max-wait: 60000
       validation-query: SELECT 1
       test-while-idle: true
       test-on-borrow: false
       test-on-return: false
   #zipkin
-  zipkin:
-    base-url: http://localhost:9411/
-    #采样比例1，百分之八采样
-  sleuth:
-    sampler:
-      rate: 1
-
-
 #mybatis配置
 mybatis:
   #mybatis配置文件所在路径
@@ -53,32 +35,6 @@ mybatis:
 
 
 #注册中心
-eureka:
-  #  server:
-  #    enable-self-preservation: false       #关闭保护机制
-  #    eviction-interval-timer-in-ms: 2000   #剔除失效服务间隔,单位毫秒
-  client:
-    healthcheck:
-      enabled: true
-    #设置服务注册中心的URL
-    service-url:
-      # 单节点注册
-      defaultZone: http://root:root@eureka-7900:7900/eureka/
-    enabled: true
-
-    # 向多节点注册
-  #      defaultZone: http://root:root@eureka-7901:7901/eureka/,http://root:root@eureka-7902:7902/eureka/,http://root:root@eureka-7903:7903/eureka/
-  instance:
-    virtual-host-name: service-sms
-    #服务刷新时间配置，每隔这个时间会主动心跳一次
-    lease-renewal-interval-in-seconds: 1
-    #服务过期时间配置,超过这个时间没有接收到心跳EurekaServer就会将这个实例剔除
-    lease-expiration-duration-in-seconds: 1
-
-    metadata-map:
-      user.name: root
-      user.password: root
-
 #Admin监控
 management:
   endpoints:
@@ -93,18 +49,35 @@ logging:
   level:
     root: info
     org.springframework.web.servlet: debug
+
+---
+# Nacos 注册中心（统一 192.168.20.88）
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+
 ---
 spring:
-  profiles: 8002
+  config:
+    activate:
+      on-profile: 8002
 server:
   #服务端口
   port: 8002
 
 ---
 spring:
-  profiles: 8003
+  config:
+    activate:
+      on-profile: 8003
 server:
   #服务端口
   port: 8003
 
-  
+

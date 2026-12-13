@@ -5,16 +5,12 @@ spring:
   security: 
     user: 
       name: root
-      password: root  profiles:    active:    - 8060
+      password: root
+  profiles:
+    active:
+    - 8060
 
 #注册中心
-eureka: 
-  client:
-    #设置服务注册中心的URL
-    service-url:                      
-      defaultZone: http://root:root@eureka-7900:7900/eureka/
-  
-    
 #Admin监控
 management:
   endpoints:
@@ -24,12 +20,32 @@ management:
   endpoint:
     health:
       show-details: ALWAYS
+
 ---
-spring:  profiles: 8060
+# Nacos 注册中心（统一 192.168.20.88）
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: 8060
 server: 
   port: 8060
 ---
 spring:
-  profiles: 8061
+  config:
+    activate:
+      on-profile: 8061
 server: 
-  port: 8061       
+  port: 8061
+
+

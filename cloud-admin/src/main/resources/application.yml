@@ -25,15 +25,6 @@ spring.boot.admin.notify.mail.to: 2634982208@qq.com
 spring.boot.admin.notify.mail.from: 1399979641@qq.com   
       
 #注册中心
-eureka: 
-  client:
-    #设置服务注册中心的URL
-    service-url:                      
-      defaultZone: http://root:root@eureka-7900:7900/eureka/
-  instance: 
-    hostname: localhost
-    lease-renewal-interval-in-seconds: 1
-
 management:
   endpoints:
     web:
@@ -44,4 +35,18 @@ management:
     health:
       ##默认是never
       show-details: ALWAYS
-      enabled: true   
+      enabled: true
+
+---
+# Nacos 注册中心（统一 192.168.20.88）
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+
+
