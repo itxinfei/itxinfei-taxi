@@ -1,5 +1,7 @@
 # Online Taxi (itxinfei-taxi-parent)
 
+> Website: <https://itxinfei-taxi.pages.dev/> | Repository: <https://github.com/itxinfei/itxinfei-taxi>
+
 [中文](README.md) · English
 
 A ride-hailing system split into a business layer, a capability layer and Spring Cloud infrastructure, with one shared `common` library used by every service.
