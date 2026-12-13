@@ -12,7 +12,7 @@ spring:
     #配置MySQL的驱动程序类
     driver-class-name: com.mysql.cj.jdbc.Driver
     #数据库连接地址
-    url: localhost:3306itxinfei_taxi_three?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/itxinfei_taxi_three?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
     #数据库连接用户名
     username: root
     #数据库连接密码
