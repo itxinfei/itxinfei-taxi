@@ -7,6 +7,8 @@ import io.jsonwebtoken.security.Keys;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
 /**
@@ -18,7 +20,18 @@ public class JwtUtil {
      */
     private static final String SECRET = "ko346134h_we]rg3in_yip1!";
 
-    private static final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+    /**
+     * 由原始密钥派生 64 字节签名密钥（HS512 要求密钥长度不小于 512 位）
+     */
+    private static final SecretKey KEY = Keys.hmacShaKeyFor(deriveKey());
+
+    private static byte[] deriveKey() {
+        try {
+            return MessageDigest.getInstance("SHA-512").digest(SECRET.getBytes(StandardCharsets.UTF_8));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-512 不可用", e);
+        }
+    }
 
     /**
      * 生成令牌

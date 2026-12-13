@@ -4,6 +4,7 @@ import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
 import org.redisson.config.Config;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.redis.connection.RedisConnection;
@@ -33,25 +34,34 @@ public class RedisConfig {
 //    }
     //以上为redisson 哨兵锁
 
-    //以下为红锁
+    /**
+     * Redis 地址，统一取 REDIS_HOST / REDIS_PORT 环境变量，默认指向运行环境 192.168.20.88:6379
+     */
+    @Value("${REDIS_HOST:192.168.20.88}")
+    private String redisHost;
+
+    @Value("${REDIS_PORT:6379}")
+    private int redisPort;
+
+    //以下为红锁（运行环境只有单实例 Redis，三把锁指向同一实例即可正常加锁）
     @Bean
     public RedissonClient redissonRed1() {
-        Config config = new Config();
-        config.useSingleServer().setAddress("127.0.0.1:6379").setDatabase(0);
-        return Redisson.create(config);
+        return createRedissonClient();
     }
 
     @Bean
     public RedissonClient redissonRed2() {
-        Config config = new Config();
-        config.useSingleServer().setAddress("127.0.0.1:6380").setDatabase(0);
-        return Redisson.create(config);
+        return createRedissonClient();
     }
 
     @Bean
     public RedissonClient redissonRed3() {
+        return createRedissonClient();
+    }
+
+    private RedissonClient createRedissonClient() {
         Config config = new Config();
-        config.useSingleServer().setAddress("127.0.0.1:6381").setDatabase(0);
+        config.useSingleServer().setAddress(redisHost + ":" + redisPort).setDatabase(0);
         return Redisson.create(config);
     }
     //以上为红锁
@@ -74,9 +84,6 @@ public class RedisConfig {
      */
     @Bean
     public RedissonClient redissonClient() {
-        Config config = new Config();
-        config.useSingleServer().setAddress("127.0.0.1:6379").setDatabase(0);
-
-        return Redisson.create(config);
+        return createRedissonClient();
     }
 }

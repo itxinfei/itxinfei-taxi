@@ -82,12 +82,26 @@
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <!-- Redisson 在 JDK 17+ 需要开放 java.net 反射，由 Spring Boot Launcher 读取 -->
+                    <archive>
+                        <manifestEntries>
+                            <Add-Opens>java.base/java.net java.base/java.lang</Add-Opens>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
 </project>
+
+
 
 
 
