@@ -54,3 +54,6 @@ target/
 
 !/docs/demo/
 !/docs/.nojekyll
+
+# service-plate 的 OpenCV Java 桥接包必须随仓库分发，否则克隆后无法编译（上方 *.jar 会误伤）
+!/service-plate/lib/opencv-401.jar

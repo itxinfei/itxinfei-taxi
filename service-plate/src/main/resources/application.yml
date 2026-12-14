@@ -1,0 +1,24 @@
+# 心飞网约车-车牌识别服务
+server:
+  port: 16666
+
+spring:
+  application:
+    name: service-plate
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.20.88:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:ITXINFEI_TAXI_GROUP}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:123456}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: ALWAYS

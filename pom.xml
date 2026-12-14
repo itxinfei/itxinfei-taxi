@@ -28,6 +28,7 @@
         <module>service-order</module>
         <module>service-order-dispatch</module>
         <module>service-passenger-user</module>
+        <module>service-plate</module>
         <module>service-sms</module>
         <module>service-valuation</module>
         <module>service-verification-code</module>
