@@ -40,7 +40,6 @@
         <module>itxinfei-taxi-common</module>
         <!-- 示例层 -->
         <module>config-client</module>
-        <module>itxinfei-taxi-demo-app</module>
         <module>service-jms-consumer</module>
         <module>service-jms-produce</module>
         <module>config-client-diy</module>
