@@ -5,7 +5,7 @@
   <a href="https://gitee.com/itxinfei/itxinfei-taxi/members"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/fork.svg?theme=gvp" alt="fork" /></a>
 </p>
 
-> 官网：<https://itxinfei-taxi.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-taxi> · <https://github.com/itxinfei/itxinfei-taxi>
+> 官网：<https://itxinfei-taxi.pages.dev/> ｜ 演示：<https://itxinfei-taxi.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-taxi> · <https://github.com/itxinfei/itxinfei-taxi>
 
 定位：一套网约车平台的微服务工程，把乘客端、司机端、听单与订单、派单、计价、支付、地图这些核心能力拆成独立服务，可学习可二次开发。
 
