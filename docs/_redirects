@@ -1,0 +1,3 @@
+/itxinfei-taxi/  /  200
+/itxinfei-taxi  /itxinfei-taxi/  301
+/itxinfei-taxi/*  /:splat  200
