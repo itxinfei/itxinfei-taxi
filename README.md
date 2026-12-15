@@ -1,6 +1,23 @@
 # 心飞约车
 
+<p>
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/star.svg?theme=gvp" alt="star" /></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi/members"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/fork.svg?theme=gvp" alt="fork" /></a>
+</p>
+
 > 官网：<https://itxinfei-taxi.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-taxi> · <https://github.com/itxinfei/itxinfei-taxi>
+
+定位：一套网约车平台的微服务工程，把乘客端、司机端、听单与订单、派单、计价、支付、地图这些核心能力拆成独立服务，可学习可二次开发。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 乘客、司机、订单混在一个应用里，改一处牵全身 | 业务层与能力层拆分，乘客端 / 司机端 / 听单各自独立 |
+| 派单、计价、支付逻辑耦合 | 订单、派单、计价、钱包、支付各为独立服务 |
+| 服务多了注册发现、配置、熔断没人管 | Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪 |
+| 工具类每个服务重写一遍 | `internal-common` 二方库统一放通用、工具、异常、校验 |
+
 ### 服务拆分
 
 #### 业务层
@@ -87,6 +104,34 @@
 
 #### 收到
 
+
+## 技术栈
+
+Spring Cloud 微服务（Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪、Hystrix Dashboard 监控），多模块 Maven 工程，`internal-common` 二方库共用。
+
+## 关键数字
+
+以下数字来自上文服务拆分表与根 `pom.xml` 的模块声明，是工程结构统计，不是性能压测数据：
+
+- **3 个端**：乘客端、司机端、司机听单
+- **9 项能力服务**：订单、派单、乘客用户、短信、计价、验证码、钱包、支付、地图
+- **6 个 Spring Cloud 组件**：Eureka / Config / Zuul / Hystrix Dashboard / Admin / Zipkin
+- 根 `pom.xml` 声明 **20+ 个模块**（含 service-plate 车牌识别、jms 生产消费、config-client 等）
+
+## 启动命令
+
+后端为多模块 Maven 工程，按基础设施 → 网关 → 业务服务顺序启动：
+
+```bash
+mvn clean install                 # 根目录构建所有模块
+# 依次启动 cloud-eureka → cloud-config-server → 网关 → 各业务服务
+```
+
+## 边界
+
+- 这是网约车微服务学习 / 二次开发工程，未做生产级压测与安全审计。
+- 部分时序图、演示小节尚为占位标题，实际截图待补；不连真实支付与地图服务。
+- 接真实业务前请自行补齐支付回调、计价规则的完整验证。
 
 ## License
 
