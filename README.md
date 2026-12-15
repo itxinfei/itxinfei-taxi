@@ -127,6 +127,34 @@ mvn clean install                 # 根目录构建所有模块
 # 依次启动 cloud-eureka → cloud-config-server → 网关 → 各业务服务
 ```
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 订单列表" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 订单列表</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-app.png" alt="乘客客户端" width="100%">
+</div>
+
+<p align="center"><sub>乘客客户端</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-driver.png" alt="司机端" width="100%">
+</div>
+
+<p align="center"><sub>司机端</sub></p>
+
 ## 边界
 
 - 这是网约车微服务学习 / 二次开发工程，未做生产级压测与安全审计。
