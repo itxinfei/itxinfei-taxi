@@ -10,7 +10,7 @@ spring:
   # 邮件设置
   mail:
     host: smtp.qq.com
-    username: 1399979641
+    username: ${MAIL_USERNAME:}
     password: ${MAIL_PASSWORD:}
     properties:
       mail: 
@@ -20,9 +20,9 @@ spring:
             enable: true
             required: true
 #收件邮箱
-spring.boot.admin.notify.mail.to: 2634982208@qq.com   
+spring.boot.admin.notify.mail.to: ${MAIL_TO:}   
 # 发件邮箱
-spring.boot.admin.notify.mail.from: 1399979641@qq.com   
+spring.boot.admin.notify.mail.from: ${MAIL_FROM:}   
       
 #注册中心
 management:
