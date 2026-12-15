@@ -11,7 +11,7 @@ spring:
   mail:
     host: smtp.qq.com
     username: 1399979641
-    password: btpkjrjjrhsvgaff
+    password: ${MAIL_PASSWORD:}
     properties:
       mail: 
         smpt: 
