@@ -151,6 +151,8 @@ mvn clean install                 # 根目录构建所有模块
 
 <div align="center">
 <img src="docs/screenshots/demo-driver.png" alt="司机端" width="100%">
+
+<p align="center"><sub>以上截图取自在线演示环境（全假数据，非生产实例）</sub></p>
 </div>
 
 <p align="center"><sub>司机端</sub></p>
