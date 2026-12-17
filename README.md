@@ -1,13 +1,52 @@
-# 心飞约车
+<p align="center"><img src="docs/brand/banner.png" alt="心飞约车 · ITXINFEI TAXI" width="100%"/></p>
 
-<p>
-  <a href="https://gitee.com/itxinfei/itxinfei-taxi/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/star.svg?theme=gvp" alt="star" /></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-taxi/members"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/fork.svg?theme=gvp" alt="fork" /></a>
+<h1 align="center">心飞约车</h1>
+
+<p align="center">
+  <b>网约车平台微服务工程：乘客端 / 司机端 / 司机听单三端，订单、派单、计价、钱包、支付、地图拆成独立服务</b><br/>
+  21 个 Maven 模块，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0，含车牌识别 service-plate 模块
 </p>
 
-> 官网：<https://itxinfei-taxi.pages.dev/> ｜ 演示：<https://itxinfei-taxi.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-taxi> · <https://github.com/itxinfei/itxinfei-taxi>
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-taxi/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/app/"><b>📱 乘客端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/driver/"><b>🚕 司机端演示</b></a>
+</p>
 
-定位：一套网约车平台的微服务工程，把乘客端、司机端、听单与订单、派单、计价、支付、地图这些核心能力拆成独立服务，可学习可二次开发。
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-taxi.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/app/"><b>📱 乘客端演示</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/driver/"><b>🚕 司机端演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-taxi" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-taxi/members"><img src="https://gitee.com/itxinfei/itxinfei-taxi/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「启动命令」本地部署。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 ### 痛点与解法
 
