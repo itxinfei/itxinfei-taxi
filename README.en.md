@@ -58,7 +58,7 @@ A ride-hailing platform microservice engineering project for learning and second
 | --- | --- |
 | Rider, driver and orders mixed in one app | Business layer and capability layer split; rider / driver / order-listening clients are independent |
 | Dispatch, valuation and payment coupled | Order, dispatch, valuation, wallet and payment are separate services |
-| Registry, config, gateway and circuit breaking | Spring Cloud baseline with a gateway and shared platform modules (see Module layout) |
+| Registry, config, gateway and circuit breaking | Nacos discovery/config, Spring Cloud Gateway, OpenFeign, Resilience4j and Actuator + Spring Boot Admin (see Tech stack) |
 | Utilities rewritten in every service | One shared common library for common code, utilities, exceptions and validation |
 
 ## Module layout
@@ -69,7 +69,24 @@ The root Maven reactor declares **21 modules** (measured from `pom.xml`):
 - **Core services**: `service-order`, `service-order-dispatch`, `service-passenger-user`, `service-valuation`, `service-wallet`, `service-payment`, `service-sms`, `service-verification-code`, `service-map`, `service-plate` (license-plate recognition)
 - **Platform and shared**: `itxinfei-taxi-gateway`, `cloud-admin`, `itxinfei-taxi-common`, `config-client`, `config-client-diy`, `service-app-update`, `service-jms-consumer`, `service-jms-produce`
 
-> The Chinese README's service table still lists the earlier Netflix-era component names (Eureka / Config / Zuul / Hystrix / Zipkin); the current reactor and root POM baseline are Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0. Module-level dependency reconciliation is tracked separately.
+## Tech stack
+
+The root POM pins **Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**, with `itxinfei-taxi-common` as the shared library.
+
+| Layer | Choice |
+| --- | --- |
+| Registry / config | Nacos Discovery + Nacos Config |
+| Gateway | Spring Cloud Gateway (WebFlux, `itxinfei-taxi-gateway`) |
+| Calls / load balancing | OpenFeign + Spring Cloud LoadBalancer |
+| Circuit breaking | Resilience4j |
+| Monitoring | Spring Boot Actuator + Spring Boot Admin 4.0.4 (`cloud-admin`) |
+| Persistence | MyBatis 4.1.0 + MySQL + Druid |
+| Cache | Redis (spring-boot-starter-data-redis) + Redisson 4.8.0 |
+| Messaging | ActiveMQ (Spring JMS, `service-jms-*`) + Spring Cloud Bus AMQP |
+| Plate recognition | OpenCV (`service-plate`, local dll and models) |
+| Others | JJWT 0.12.6, Aliyun OSS 3.18.2 |
+
+> The earlier course version used Eureka / Config Server / Zuul / Hystrix / Zipkin; the current POM and module dependencies have migrated to the Spring Cloud 2025 + Alibaba Nacos stack. The `config-client` modules are configuration-client samples only.
 
 ## Key numbers
 
@@ -84,14 +101,16 @@ Structure statistics measured from the repository (excluding `target/archive/nod
 
 ## Quick start
 
-The backend is a multi-module Maven project. Build all modules from the root, then start infrastructure, gateway and business services in dependency order:
+The backend is a multi-module Maven project. Prepare Nacos, MySQL, Redis and ActiveMQ, import the scripts under `sql/`, then build and start in the order registry/config center → gateway → business services:
 
 ```bash
 mvn clean install
-# Start the registry/config/gateway first, then the business services
+# 1. Start Nacos (registry + config), MySQL, Redis, ActiveMQ
+# 2. Start itxinfei-taxi-gateway
+# 3. Start api-passenger / api-driver / api-listen-order and the service-* modules
 ```
 
-The exact startup order and per-module configuration are documented in each module and the Chinese README. Requirements: JDK 25, Maven 3.9+.
+Ports, Nacos namespaces and configuration live in each module's `src/main/resources/application*.yml`. The `service-plate` module must run with its working directory at the module root (OpenCV models use hard-coded relative paths). Requirements: JDK 25, Maven 3.9+.
 
 ## Screenshots
 
@@ -126,7 +145,6 @@ The exact startup order and per-module configuration are documented in each modu
 - A learning / secondary-development project; no production load test or security audit.
 - Some sequence diagrams and demo sections in the Chinese README are still placeholders; screenshots are filled in progressively.
 - It does not connect to real payment or map services; complete payment callback and valuation-rule validation before production use.
-- The Chinese README's infrastructure section still describes the earlier Netflix stack; the root POM and module list reflect the current Spring Cloud baseline and will be reconciled in a dedicated documentation pass.
 
 ## License
 

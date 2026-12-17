@@ -54,8 +54,8 @@
 |---|---|
 | 乘客、司机、订单混在一个应用里，改一处牵全身 | 业务层与能力层拆分，乘客端 / 司机端 / 听单各自独立 |
 | 派单、计价、支付逻辑耦合 | 订单、派单、计价、钱包、支付各为独立服务 |
-| 服务多了注册发现、配置、熔断没人管 | Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪 |
-| 工具类每个服务重写一遍 | `internal-common` 二方库统一放通用、工具、异常、校验 |
+| 服务多了注册发现、配置、熔断没人管 | Nacos 注册与配置、Spring Cloud Gateway 网关、OpenFeign 调用、Resilience4j 熔断、Actuator + Spring Boot Admin 监控 |
+| 工具类每个服务重写一遍 | `itxinfei-taxi-common` 二方库统一放通用、工具、异常、校验 |
 
 ### 服务拆分
 
@@ -80,26 +80,25 @@
 | 钱包         | service-wallet            |
 | 支付         | service-payment           |
 | 地图         | service-map               |
+| 车牌识别     | service-plate             |
+| App 版本更新 | service-app-update        |
 
-#### Spring Cloud 组件
+#### 基础服务与平台层
 
-| 模块     | 项目名                  |
-| -------- | ----------------------- |
-| 注册中心 | cloud-eureka            |
-| 配置中心 | cloud-config-server     |
-| 网关     | cloud-zuul              |
-| 熔断监控 | cloud-hystrix-dashboard |
-| 健康检查 | cloud-admin             |
-| 链路追踪 | cloud-zipkin-ui         |
+| 模块 | 项目名 | 说明 |
+| --- | --- | --- |
+| API 网关 | itxinfei-taxi-gateway | Spring Cloud Gateway（WebFlux），路由 / 限流 / 跨域 |
+| 健康监控 | cloud-admin | Spring Boot Admin 4.0.4（基于 Actuator） |
+| 配置客户端示例 | config-client / config-client-diy | Spring Cloud Config 客户端示例 |
+| 消息生产 / 消费 | service-jms-produce / service-jms-consumer | ActiveMQ + Spring JMS 示例 |
 
-#### 基础common
+#### 通用层
 
-所有服务都引用的一个 二方库。
+所有服务共用的二方库。
 
-| 模块                    | 项目名          |
-| ----------------------- | --------------- |
-| 通用，工具类,异常，校验 | internal-common |
-|                         |                 |
+| 模块 | 项目名 | 说明 |
+| --- | --- | --- |
+| 通用 / 工具 / 异常 / 校验 | itxinfei-taxi-common | 统一返回体、异常、工具与校验 |
 
 ### 时序图
 
@@ -146,25 +145,45 @@
 
 ## 技术栈
 
-Spring Cloud 微服务（Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪、Hystrix Dashboard 监控），多模块 Maven 工程，`internal-common` 二方库共用。
+根 POM 统一基线：**Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**，多模块 Maven 工程，`itxinfei-taxi-common` 二方库共用。
+
+| 层 | 选型 |
+| --- | --- |
+| 注册 / 配置中心 | Nacos Discovery + Nacos Config（`spring-cloud-starter-alibaba-nacos-discovery/config`） |
+| 网关 | Spring Cloud Gateway（WebFlux，`itxinfei-taxi-gateway`） |
+| 服务调用 / 负载均衡 | OpenFeign + Spring Cloud LoadBalancer |
+| 熔断降级 | Resilience4j（`spring-cloud-starter-circuitbreaker-resilience4j`） |
+| 监控 | Spring Boot Actuator + Spring Boot Admin 4.0.4（`cloud-admin`） |
+| 持久层 | MyBatis（mybatis-spring-boot-starter 4.1.0）+ MySQL + Druid 连接池 |
+| 缓存 | Redis（spring-boot-starter-data-redis）+ Redisson 4.8.0 |
+| 消息 | ActiveMQ（Spring JMS，`service-jms-*`）+ Spring Cloud Bus AMQP |
+| 车牌识别 | OpenCV（`service-plate`，含本地 dll 与模型） |
+| 其他 | JJWT 0.12.6、阿里云 OSS 3.18.2 |
+
+> 早期课程版本使用 Eureka / Config Server / Zuul / Hystrix / Zipkin；当前根 POM 与各模块依赖已迁移到上述 Spring Cloud 2025 + Alibaba Nacos 栈，`config-client` 等仅为配置客户端示例模块。
 
 ## 关键数字
 
-以下数字来自上文服务拆分表与根 `pom.xml` 的模块声明，是工程结构统计，不是性能压测数据：
+以下数字来自根 `pom.xml` 模块声明与代码扫描（排除 target / archive / node_modules），是工程结构统计，不是性能压测数据：
 
-- **3 个端**：乘客端、司机端、司机听单
-- **9 项能力服务**：订单、派单、乘客用户、短信、计价、验证码、钱包、支付、地图
-- **6 个 Spring Cloud 组件**：Eureka / Config / Zuul / Hystrix Dashboard / Admin / Zipkin
-- 根 `pom.xml` 声明 **20+ 个模块**（含 service-plate 车牌识别、jms 生产消费、config-client 等）
+- **21 个 Maven 模块**：3 个客户端 API、10 个业务 / 能力服务、网关与监控、通用层及示例模块
+- **341 个 Java 文件**、**27 个 Controller**、**14 个 Mapper**、**18 个 `*Application` 启动类**
+- **109 张数据表**（2 个 SQL 脚本去重统计）
+- **3 个静态演示端**：运营后台、乘客端、司机端（`docs/demo/`，静态 mock 数据）
+- 技术栈基线：Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0
 
 ## 启动命令
 
-后端为多模块 Maven 工程，按基础设施 → 网关 → 业务服务顺序启动：
+后端为多模块 Maven 工程。先准备 Nacos、MySQL、Redis、ActiveMQ 等中间件并导入 `sql/` 下脚本，再构建并按「注册配置中心 → 网关 → 业务服务」顺序启动：
 
 ```bash
 mvn clean install                 # 根目录构建所有模块
-# 依次启动 cloud-eureka → cloud-config-server → 网关 → 各业务服务
+# 1. 启动 Nacos（注册 + 配置）、MySQL、Redis、ActiveMQ
+# 2. 启动 itxinfei-taxi-gateway 网关
+# 3. 依次启动 api-passenger / api-driver / api-listen-order 与各 service-* 业务服务
 ```
+
+各服务端口、Nacos 命名空间与配置项以对应模块 `src/main/resources/application*.yml` 为准；`service-plate` 运行时工作目录需在模块根目录（OpenCV 模型为硬编码相对路径）。
 
 ## 界面截图
 
