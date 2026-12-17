@@ -27,6 +27,8 @@ import lombok.Data;
 @Data
 public class RedisLock implements Lock {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RedisLock.class);
+
     @Resource
     private RedisTemplate<Integer, Integer> redisTemplate;
 
@@ -42,7 +44,7 @@ public class RedisLock implements Lock {
         try {
             Thread.sleep(10);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("线程休眠被中断", e);
         }
         // 3.递归再次调用
         lock();

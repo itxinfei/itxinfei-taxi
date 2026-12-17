@@ -15,13 +15,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/listen")
 public class ListenController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ListenController.class);
+
     @Autowired
     private ListenService listenService;
 
     @RequestMapping(value = "/driver/{driverId}",produces = "text/event-stream;charset=utf-8")
     public String getData(@PathVariable("driverId") int driverId){
 
-        System.out.println("方法进来了"+Math.random());
+        log.info("方法进来了{}", Math.random());
         PreGrabResponse preGrabResponse = listenService.listen(driverId);
 
         return "data:"+ JSONObject.fromObject(preGrabResponse)+"\n\n";

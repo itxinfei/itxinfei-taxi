@@ -32,7 +32,7 @@ public class EncriptUtil {
             byte[] retByte = cipher.doFinal(bytesrc);
             return new String(retByte);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("解密数据失败", e);
         }
         return "";
     }
@@ -50,7 +50,7 @@ public class EncriptUtil {
             cipher.init(Cipher.ENCRYPT_MODE, secretKey, iv);
             return cipher.doFinal(message.getBytes("UTF-8"));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("加密数据失败", e);
         }
         return new byte[0];
 
@@ -92,7 +92,7 @@ public class EncriptUtil {
             passengerPhoneNum = toHexString(EncriptUtil.encrypt(phoneNumbers)).toUpperCase();
             log.info("加密手机号===" + passengerPhoneNum);
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            log.error("手机号加密失败", e);
         }
         return passengerPhoneNum;
     }
@@ -109,7 +109,7 @@ public class EncriptUtil {
         try {
             phoneNumbers = java.net.URLDecoder.decode(decrypt(phoneNumber), "utf-8");
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            log.error("手机号解密失败", e);
         }
         log.info("解密后的手机号===" + phoneNumbers);
         return phoneNumbers;
@@ -118,6 +118,6 @@ public class EncriptUtil {
     public static void main(String[] args) {
         String phone = "3071D031690025BE062B04B2B5D59652";
         String newPhone = decryptionPhoneNumber(phone);
-        System.out.println("==="+newPhone);
+        log.info("==={}", newPhone);
     }
 }

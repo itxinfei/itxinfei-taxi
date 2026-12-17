@@ -12,6 +12,8 @@ import org.apache.commons.lang.StringUtils;
  */
 public class PhoneUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PhoneUtil.class);
+
 	private static final int PHONE_LENGTH = 11;
 	/**
 	 	中国电信号段 133、149、153、173、177、180、181、189、199
@@ -46,6 +48,6 @@ public class PhoneUtil {
 	}
 	
 	public static void main(String[] args) {
-		System.out.println(isPhone("rtyt56t5r45"));
+		log.info("{}", isPhone("rtyt56t5r45"));
 	}
 }

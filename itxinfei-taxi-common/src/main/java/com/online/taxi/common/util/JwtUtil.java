@@ -15,6 +15,9 @@ import java.util.Date;
  * @author oi
  */
 public class JwtUtil {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JwtUtil.class);
+
     /**
      * 密钥，仅服务端存储
      */
@@ -66,7 +69,7 @@ public class JwtUtil {
                 return claims.getSubject();
             }
         } catch (ExpiredJwtException e) {
-            System.out.println("jwt过期了");
+            log.info("jwt过期了");
         }
         return "";
     }

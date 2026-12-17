@@ -19,6 +19,8 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class VerifyCodeServiceImpl implements VerifyCodeService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VerifyCodeServiceImpl.class);
+
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
@@ -95,7 +97,7 @@ public class VerifyCodeServiceImpl implements VerifyCodeService {
             String code = String.valueOf(new Random().nextInt(1000000));
 //            String code = String.valueOf((int)((Math.random()*9+1)*Math.pow(10,5)));
             if (code.length()<6){
-                System.out.println("有小于6位长的数");
+                log.info("有小于6位长的数");
             }
         }
 

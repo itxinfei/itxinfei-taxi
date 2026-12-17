@@ -23,6 +23,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * @date 2020-04-19 15:23
  */
 public class FileUtil {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FileUtil.class);
     private static final SnowflakeIdWorker idWork = new SnowflakeIdWorker(1, 1);
     private static String baseImageUrl = PlateServiceImpl.class.getClassLoader().getResource("images/").getPath().substring(1);
 
@@ -35,7 +36,7 @@ public class FileUtil {
             Files.copy(sourcePath, destinationPath);
         } catch (FileAlreadyExistsException e) {
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("复制并改名文件失败", e);
         }
         return true;
     }
@@ -242,7 +243,7 @@ public class FileUtil {
             is.close();
         } catch (Exception e) {
             filename = null;
-            e.printStackTrace();
+            log.error("下载图片失败", e);
         }
 
         return filename;

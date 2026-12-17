@@ -18,6 +18,8 @@ import org.springframework.stereotype.Service;
 @Service("grabRedisRedissonRedLockLockService")
 public class GrabRedisRedissonRedLockLockServiceImpl implements GrabService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GrabRedisRedissonRedLockLockServiceImpl.class);
+
     @Autowired
     private RedissonClient redissonRed1;
 
@@ -51,13 +53,13 @@ public class GrabRedisRedissonRedLockLockServiceImpl implements GrabService {
 
         try {
             // 此代码默认 设置key 超时时间30秒，过10秒，再延时
-            System.out.println("司机:" + driverId + " 执行抢单逻辑");
+            log.info("司机:{} 执行抢单逻辑", driverId);
 
             boolean b = orderService.grab(orderId, driverId);
             if (b) {
-                System.out.println("司机:" + driverId + " 抢单成功");
+                log.info("司机:{} 抢单成功", driverId);
             } else {
-                System.out.println("司机:" + driverId + " 抢单失败");
+                log.info("司机:{} 抢单失败", driverId);
             }
 
         } finally {

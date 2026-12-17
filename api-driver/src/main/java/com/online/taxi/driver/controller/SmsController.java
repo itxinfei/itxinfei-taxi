@@ -56,7 +56,7 @@ public class SmsController {
 	public ResponseResult choseServiceName() {
 		String serviceName = "service-sms";
 		ServiceInstance si = loadBalancerClient.choose(serviceName);
-		System.out.println("sms节点信息：url:"+si.getHost()+",port:"+si.getPort());
+		log.info("sms节点信息：url:{}", si.getHost()+",port:"+si.getPort());
 		
 		return ResponseResult.success("");
 	}

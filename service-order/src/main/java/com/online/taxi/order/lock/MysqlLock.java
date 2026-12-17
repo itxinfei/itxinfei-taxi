@@ -19,6 +19,8 @@ import lombok.Setter;
 @Data
 public class MysqlLock implements Lock {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MysqlLock.class);
+
     @Autowired
     private OrderLockMapper mapper;
 
@@ -34,7 +36,7 @@ public class MysqlLock implements Lock {
         try {
             Thread.sleep(10);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("线程休眠被中断", e);
         }
         // 3.递归再次调用
         lock();
@@ -47,7 +49,7 @@ public class MysqlLock implements Lock {
     public boolean tryLock() {
         try {
             mapper.insertSelective(orderLockThreadLocal.get());
-            System.out.println("加锁对象：" + orderLockThreadLocal.get());
+            log.info("加锁对象：{}", orderLockThreadLocal.get());
             return true;
         } catch (Exception e) {
             return false;
@@ -57,7 +59,7 @@ public class MysqlLock implements Lock {
     @Override
     public void unlock() {
         mapper.deleteByPrimaryKey(orderLockThreadLocal.get().getOrderId());
-        System.out.println("解锁对象：" + orderLockThreadLocal.get());
+        log.info("解锁对象：{}", orderLockThreadLocal.get());
         orderLockThreadLocal.remove();
     }
 

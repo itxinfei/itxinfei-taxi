@@ -15,6 +15,8 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class RenewGrabLockServiceImpl implements RenewGrabLockService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RenewGrabLockServiceImpl.class);
+
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
@@ -27,7 +29,7 @@ public class RenewGrabLockServiceImpl implements RenewGrabLockService {
             try {
                 Thread.sleep(sleepTime * 1000);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                log.error("线程休眠被中断", e);
             }
             redisTemplate.expire(key, time, TimeUnit.SECONDS);
             renewLock(key, value, time);

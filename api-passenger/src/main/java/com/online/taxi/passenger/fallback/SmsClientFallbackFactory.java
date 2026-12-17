@@ -11,13 +11,15 @@ import org.springframework.cloud.openfeign.FallbackFactory;
 @Component
 public class SmsClientFallbackFactory implements FallbackFactory<SmsClient> {
 
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SmsClientFallbackFactory.class);
+
 	@Override
 	public SmsClient create(Throwable cause) {
 		return new SmsClient() {
 			
 			@Override
 			public ResponseResult sendSms(SmsSendRequest smsSendRequest) {
-				System.out.println("feign异常："+cause);
+				log.info("feign异常：{}", cause);
 				return ResponseResult.fail(-3, "feign fallback factory熔断");
 			}
 		};

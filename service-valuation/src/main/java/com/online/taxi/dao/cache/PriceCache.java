@@ -40,7 +40,7 @@ public class PriceCache {
             priceMeter = mapper.readValue(redisTemplate.opsForValue().get(key), PriceMeter.class);
             log.info("获取缓存orderId={}, PriceMeterInRedis={}", orderId, key);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Redis解析PriceMeter失败, orderId={}, key={}", orderId, key, e);
             log.warn("orderId={}, Redis解析PriceMeter失败{}", orderId, key);
         }
 
@@ -61,7 +61,7 @@ public class PriceCache {
         try {
             redisTemplate.opsForValue().set(key, mapper.writeValueAsString(priceMeter), timeout, unit);
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            log.error("Redis写入PriceMeter失败, orderId={}, key={}", orderId, key, e);
         }
     }
 

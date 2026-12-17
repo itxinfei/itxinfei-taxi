@@ -37,7 +37,7 @@ public class RuleCache {
             rule = mapper.readValue(redisTemplate.opsForValue().get(key), Rule.class);
             log.info("获取缓存orderId={}, RuleJsonInRedis={}", orderId, key);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Redis解析Rule失败, orderId={}, key={}", orderId, key, e);
             log.warn("orderId={}, Redis解析Rule失败{}", orderId, key);
         }
 
@@ -56,7 +56,7 @@ public class RuleCache {
         try {
             redisTemplate.opsForValue().set(key, mapper.writeValueAsString(rule));
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            log.error("Redis写入Rule失败, orderId={}, key={}", orderId, key, e);
         }
     }
 

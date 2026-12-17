@@ -3,6 +3,8 @@ package com.online.taxi.common.util;
 import org.apache.commons.codec.digest.DigestUtils;
 
 public class Md5Util {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Md5Util.class);
 	
 	/**
 	 * 生成32位md5
@@ -14,6 +16,6 @@ public class Md5Util {
 	}
 	
 	public static void main(String[] args) {
-		System.out.println(getMd5("我"));
+		log.info("{}", getMd5("我"));
 	}
 }

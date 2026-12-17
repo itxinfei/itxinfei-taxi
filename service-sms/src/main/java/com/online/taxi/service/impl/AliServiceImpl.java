@@ -55,7 +55,7 @@ public class AliServiceImpl implements AliService {
                 if (!templateMaps.containsKey(template.getId())) {
                     //此处注释掉的内容为，将db模板加载到内存
                     ServiceSmsTemplate t = smsTemplateDto.getByTemplateId(template.getId());
-                    System.out.println(t.getTemplateContent());
+                    log.info("短信模板内容: {}", t.getTemplateContent());
                     templateMaps.put(template.getId(),
                             smsTemplateDto.getByTemplateId(template.getId()).getTemplateContent());
                 }

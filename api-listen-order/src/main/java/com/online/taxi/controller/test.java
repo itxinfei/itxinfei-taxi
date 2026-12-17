@@ -1,40 +1,41 @@
 package com.online.taxi.controller;
 
 public class test {
-	
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(test.class);
+
 	static void testJoin() {
 	    Object o = new Object();
 
 	    Thread t1 = new Thread(() -> {
 	        synchronized (o) {
 	            for (int i = 0; i < 10; i++) {
-	                System.out.println("A" + i);
+	                log.info("A" + i);
 	                try {
 	                    Thread.sleep(500);
 	                    //TimeUnit.Milliseconds.sleep(500)
 	                } catch (InterruptedException e) {
-	                    e.printStackTrace();
+	                    log.error("线程休眠被中断", e);
 	                }
 	            }
 	        }
 	    });
 	    Thread t2 = new Thread(() -> {
-	        System.out.println("t2我启动了");
+	        log.info("t2我启动了");
 	        synchronized (o) {
-	            System.out.println("t2我获取锁了");
+	            log.info("t2我获取锁了");
 	            try {
 	                Thread.sleep(500);
 	                t1.join();
 	            } catch (InterruptedException e) {
-	                e.printStackTrace();
+	                log.error("等待线程结束被中断", e);
 	            }
 	            for (int i = 0; i < 10; i++) {
-	                System.out.println("B" + i);
+	                log.info("B" + i);
 	                try {
 	                    Thread.sleep(500);
 	                    //TimeUnit.Milliseconds.sleep(500)
 	                } catch (InterruptedException e) {
-	                    e.printStackTrace();
+	                    log.error("线程休眠被中断", e);
 	                }
 	            }
 	        }
@@ -44,8 +45,6 @@ public class test {
 //	    try {
 //	        Thread.sleep(50);
 //	    } catch (InterruptedException e) {
-//	        e.printStackTrace();
-//	    }
 	    t1.start();
 	}
 	

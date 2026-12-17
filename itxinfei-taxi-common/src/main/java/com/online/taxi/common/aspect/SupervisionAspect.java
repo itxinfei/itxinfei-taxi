@@ -124,7 +124,6 @@ public class SupervisionAspect {
                 String json = new ObjectMapper().writeValueAsString(data);
                 jmsTemplate.convertAndSend(bufferQueue, json);
             } catch (Exception e) {
-                e.printStackTrace();
                 log.error("SupervisionAspect发生错误：", e);
             }
         }

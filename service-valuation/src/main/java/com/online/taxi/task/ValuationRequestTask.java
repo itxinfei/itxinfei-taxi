@@ -68,7 +68,6 @@ public class ValuationRequestTask {
             rule = objectMapper.readValue(ruleJson, Rule.class);
             ruleCache.set(orderId, rule);
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("orderId={}, 解析RuleJson错误:", orderId, e);
             throw e;
         }
@@ -104,7 +103,6 @@ public class ValuationRequestTask {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("orderId={}, 调用接口Route错误:driveMeter={}", driveMeter.getOrder().getId(), driveMeter, e);
             throw e;
         }
@@ -129,7 +127,6 @@ public class ValuationRequestTask {
 
             return requestDistance(carId, cityCode, startTime, endTime);
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("orderId={}, 调用接口Distance错误:driveMeter={}", driveMeter.getOrder().getId(), driveMeter, e);
             throw e;
         }
@@ -181,7 +178,6 @@ public class ValuationRequestTask {
                 result.setDistance(result.getDistance() + distance.getDistance());
             }
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("调用接口Route Distance错误:carId={},cityCode={},startTime={},endTime={}", carId, cityCode, startTime, endTime, e);
             throw e;
         }

@@ -261,9 +261,6 @@ public class ImageUtil {
                     angle = 90 + angle; // 处理车牌相对水平位置，旋转角度不超过90°的图片，超过之后，车牌相当于倒置，不予处理
                     rect_size = new Size(rect_size.height, rect_size.width);
                 }
-                /*System.err.println("外接矩形倾斜角度：" +  mr.angle);
-                System.err.println("校正角度：" +  angle);*/
-
                 // 旋转角度，根据需要是否进行角度旋转
                 Mat img_rotated = new Mat();
                 Mat rotmat = Imgproc.getRotationMatrix2D(mr.center, angle, 1); // 旋转对象；angle>0则 逆时针
@@ -446,7 +443,6 @@ public class ImageUtil {
         if(c1<c2) {
             shearPX = -shearPX;
         }
-        // System.err.println("错切方向： " + shearPX);
         // 计算错切比例
         double top = shearPX / height *  down.y; 
         double bottom = shearPX / height * (inMat.height() - up.y); 

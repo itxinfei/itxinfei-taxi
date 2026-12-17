@@ -14,6 +14,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class RSAEncrypt {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RSAEncrypt.class);
 	
 	// 用于封装随机产生的公钥与私钥
 	private static Map<Integer, String> keyMap = new HashMap<Integer, String>();  
@@ -104,12 +106,12 @@ public class RSAEncrypt {
 //		genKeyPair();
 		// 加密字符串
 		String message = "北京马士兵";
-		System.out.println("随机生成的公钥为:" + keyMap.get(0));
-		System.out.println("随机生成的私钥为::" + keyMap.get(1));
+		log.info("随机生成的公钥为:{}", keyMap.get(0));
+		log.info("随机生成的私钥为::{}", keyMap.get(1));
 		String messageEn = encrypt(message,keyMap.get(0));
-		System.out.println(message + "\t加密后的字符串为:" + messageEn);
+		log.info("{}", message + "\t加密后的字符串为:" + messageEn);
 		String messageDe = decrypt(messageEn,keyMap.get(1));
-		System.out.println("还原后的字符串为:" + messageDe);
+		log.info("还原后的字符串为:{}", messageDe);
 	}
 
 }

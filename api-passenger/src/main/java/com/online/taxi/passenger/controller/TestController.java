@@ -23,7 +23,9 @@ import org.springframework.cloud.client.discovery.DiscoveryClient;
 @RestController
 @RequestMapping("/test")
 public class TestController {
-	
+
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TestController.class);
+
 	@Value("${server.port}")
 	String port;
 	
@@ -53,8 +55,8 @@ public class TestController {
 		String token = request.getHeader("token");
 		String cookie = request.getHeader("Cookie");
 		
-		System.out.println("乘客api：token："+token);
-		System.out.println("乘客api：cookie："+cookie);
+		log.info("乘客api：token：{}", token);
+		log.info("乘客api：cookie：{}", cookie);
 		
 		JSONObject result = new JSONObject();
 		result.put("api-passenger", "乘客api接口服务");

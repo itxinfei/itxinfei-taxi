@@ -36,11 +36,11 @@ public class TestController {
 
 
         }
-        System.out.println("debug");
+        log.info("debug");
         try {
             Thread.sleep(100000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("线程休眠被中断", e);
         }
         return "api-driver-admin:"+port;
 	}
@@ -48,7 +48,7 @@ public class TestController {
 	@RequestMapping("/token")
 	public String cookie(HttpServletRequest req) {
 		String token = req.getHeader("token");
-		System.out.println("token:"+token);
+		log.info("token:{}", token);
 		
 		return "api-driver-token:"+token;
 	}
@@ -56,7 +56,7 @@ public class TestController {
 	@RequestMapping("/auth")
 	public String auth(HttpServletRequest req) {
 		String token = req.getHeader("token");
-		System.out.println("auth token:"+token);
+		log.info("auth token:{}", token);
 		
 		return "api-driver-auth:"+token;
 	}

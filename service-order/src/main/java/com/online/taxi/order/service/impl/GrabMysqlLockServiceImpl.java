@@ -15,6 +15,8 @@ import com.online.taxi.order.service.OrderService;
 @Service("grabMysqlLockService")
 public class GrabMysqlLockServiceImpl implements GrabService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GrabMysqlLockServiceImpl.class);
+
     @Autowired
     private MysqlLock lock;
 
@@ -33,16 +35,15 @@ public class GrabMysqlLockServiceImpl implements GrabService {
         orderLock.set(ol);
         lock.setOrderLockThreadLocal(orderLock);
         lock.lock();
-//        System.out.println("司机"+driverId+"加锁成功");
 
         try {
-            System.out.println("司机:" + driverId + " 执行抢单逻辑");
+            log.info("司机:{} 执行抢单逻辑", driverId);
 
             boolean b = orderService.grab(orderId, driverId);
             if (b) {
-                System.out.println("司机:" + driverId + " 抢单成功");
+                log.info("司机:{} 抢单成功", driverId);
             } else {
-                System.out.println("司机:" + driverId + " 抢单失败");
+                log.info("司机:{} 抢单失败", driverId);
             }
 
         } finally {

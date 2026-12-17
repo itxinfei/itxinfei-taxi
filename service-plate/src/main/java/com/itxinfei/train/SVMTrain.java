@@ -30,6 +30,8 @@ import java.util.List;
  */
 public class SVMTrain {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SVMTrain.class);
+
     // 默认的训练操作的根目录
     private static final String DEFAULT_PATH =  "train/";
 
@@ -137,7 +139,7 @@ public class SVMTrain {
 
         TrainData td = TrainData.create(trainingDataMat, Ml.ROW_SAMPLE, labelsMat);// 类封装的训练数据
         boolean success = svm.train(td.getSamples(), Ml.ROW_SAMPLE, td.getResponses());// 训练统计模型
-        System.out.println("svm training result: " + success);
+        log.info("svm training result: {}", success);
         svm.save(MODEL_PATH);// 保存模型
     }
 
@@ -162,10 +164,10 @@ public class SVMTrain {
         float flag = svm.predict(dst);
 
         if (flag == 0) {
-            System.err.println(imgPath + "： 目标符合");
+            log.info("{}", imgPath + "： 目标符合");
         }
         if (flag == 1) {
-            System.out.println(imgPath + "： 目标不符合");
+            log.info("{}", imgPath + "： 目标不符合");
         }
     }
 

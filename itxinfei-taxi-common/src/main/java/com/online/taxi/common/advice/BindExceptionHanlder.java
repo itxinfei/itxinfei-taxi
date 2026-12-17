@@ -18,6 +18,8 @@ import java.util.List;
 @RestControllerAdvice
 public class BindExceptionHanlder {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(BindExceptionHanlder.class);
+
     @ResponseStatus(code = HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = {BindException.class, ValidationException.class, MethodArgumentNotValidException.class})
     public ResponseResult handleBindException(HttpServletRequest request, Exception exception) {
@@ -38,7 +40,7 @@ public class BindExceptionHanlder {
                 BindingResult bindingResult = methodArgumentNotValidException.getBindingResult();
                 message = bindingResult.getFieldError().getDefaultMessage();
         }
-        System.out.println(exception);
+        log.info("{}", exception);
         return ResponseResult.fail(0, message);
     }
 }

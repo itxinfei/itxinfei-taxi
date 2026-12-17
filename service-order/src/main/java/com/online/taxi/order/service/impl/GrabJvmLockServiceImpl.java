@@ -10,6 +10,8 @@ import com.online.taxi.order.service.OrderService;
 @Service("grabJvmLockService")
 public class GrabJvmLockServiceImpl implements GrabService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GrabJvmLockServiceImpl.class);
+
     @Autowired
     OrderService orderService;
 
@@ -19,13 +21,13 @@ public class GrabJvmLockServiceImpl implements GrabService {
 
         synchronized (lock.intern()) {
             try {
-                System.out.println("司机:" + driverId + " 执行抢单逻辑");
+                log.info("司机:{} 执行抢单逻辑", driverId);
 
                 boolean b = orderService.grab(orderId, driverId);
                 if (b) {
-                    System.out.println("司机:" + driverId + " 抢单成功");
+                    log.info("司机:{} 抢单成功", driverId);
                 } else {
-                    System.out.println("司机:" + driverId + " 抢单失败");
+                    log.info("司机:{} 抢单失败", driverId);
                 }
 
             } finally {

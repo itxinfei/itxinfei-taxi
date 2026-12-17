@@ -9,6 +9,8 @@ import java.util.Arrays;
  */
 public class PriceHelper {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PriceHelper.class);
+
     /**
      * 加法运算
      *
@@ -21,7 +23,7 @@ public class PriceHelper {
         try {
             result = resetScale(Arrays.stream(value).reduce(a, BigDecimal::add));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("BigDecimal加法运算失败", e);
         }
         return result;
     }
@@ -38,7 +40,7 @@ public class PriceHelper {
         try {
             result = resetScale(Arrays.stream(value).reduce(a, BigDecimal::subtract).max(BigDecimal.ZERO));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("BigDecimal减法运算失败", e);
         }
         return result;
     }
@@ -66,7 +68,7 @@ public class PriceHelper {
         try {
             result = resetScale(a.multiply(BigDecimal.valueOf(b)));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("BigDecimal乘法运算失败", e);
         }
         return result;
     }
@@ -93,7 +95,7 @@ public class PriceHelper {
         try {
             result = value.setScale(2, RoundingMode.DOWN);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("BigDecimal精度设置失败", e);
         }
         return result;
     }

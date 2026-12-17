@@ -37,8 +37,8 @@ public class GatewayTestController {
 		String token = request.getHeader("token");
 		String cookie = request.getHeader("Cookie");
 		
-		System.out.println("乘客api：token："+token);
-		System.out.println("乘客api：cookie："+cookie);
+		log.info("乘客api：token：{}", token);
+		log.info("乘客api：cookie：{}", cookie);
 		
 		JSONObject result = new JSONObject();
 		result.put("api-passenger", "乘客api接口服务");

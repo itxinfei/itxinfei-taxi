@@ -20,6 +20,8 @@ import java.io.*;
 @Service
 public class OssFileUploadService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OssFileUploadService.class);
+
     @Autowired
     private OssConfig ossConfig;
 
@@ -81,7 +83,7 @@ public class OssFileUploadService {
                 try {
                     byteArrayInput.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    log.error("关闭输入流失败", e);
                 }
             }
             if (null != client) {
@@ -135,7 +137,7 @@ public class OssFileUploadService {
             in.read(data);
             in.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("图片读取失败", e);
         }
 
         return java.util.Base64.getEncoder().encodeToString(data);

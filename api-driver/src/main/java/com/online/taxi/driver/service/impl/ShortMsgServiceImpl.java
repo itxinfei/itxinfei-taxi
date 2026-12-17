@@ -32,7 +32,7 @@ public class ShortMsgServiceImpl implements ShortMsgService {
 	@Override
 	public ResponseResult send(String phoneNumber, String code) {
 		
-		System.out.println("手机号和验证码："+phoneNumber+","+code);
+		log.info("手机号和验证码：{},{}", phoneNumber, code);
 		String http = "http://";
 		String serviceName = "SERVICE-SMS";
 		String uri = "/send/alisms-template";
@@ -56,7 +56,7 @@ public class ShortMsgServiceImpl implements ShortMsgService {
 //		 正常 ribbon调用
 		ResponseResult result =  restTemplateRequestService.smsSend(smsSendRequest);
 		
-		System.out.println("调用短信服务返回的结果"+JSONObject.fromObject(result));
+		log.info("调用短信服务返回的结果{}", JSONObject.fromObject(result));
 		return result;
 	}
 	
@@ -70,7 +70,7 @@ public class ShortMsgServiceImpl implements ShortMsgService {
 	private ServiceInstance loadBalance(String serviceName) {
 		List<ServiceInstance> instances = discoveryClient.getInstances(serviceName);
 		ServiceInstance instance = instances.get(new Random().nextInt(instances.size()));
-		log.info("负载均衡 选出来的ip："+instance.getHost()+",端口："+instance.getPort());
+		log.info("负载均衡 选出来的ip：{},端口：{}", instance.getHost(), instance.getPort());
 		
 		Map<String, String> metadata = instance.getMetadata();
 		

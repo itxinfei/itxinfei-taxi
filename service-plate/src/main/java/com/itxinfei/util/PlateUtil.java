@@ -24,6 +24,8 @@ import java.util.concurrent.ExecutionException;
  */
 public class PlateUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PlateUtil.class);
+
     private static SVM svm = null;
     // 简单测试了一下，发现绿牌跟蓝牌分开识别，准确率更高
     private static ANN_MLP ann_blue = null;
@@ -316,7 +318,6 @@ public class PlateUtil {
             return null;
         }
         // 字符个数不足，要按照分割的区域补齐 // 同时处理中文字符
-        // System.out.println("字符个数===>" + charRect.size());
 
         // 遍历轮廓，修正超高超宽的字符，去掉铆钉的干扰, 并排序
         Vector<Rect> sorted = new Vector<Rect>();
@@ -360,7 +361,7 @@ public class PlateUtil {
             plate += p.getChars();
             fonfidence += p.getConfi();
         }
-        System.out.println(plate + "===>" + fonfidence);
+        log.info("{}", plate + "===>" + fonfidence);
         return plate;
     }
 
@@ -471,7 +472,6 @@ public class PlateUtil {
                     colCount++;
                 }
             }
-            // System.out.println(i + "===>" + minPx + "===>" + colCount + "===>" + maxCount);
             if (colCount == maxCount) {
                 if (Math.abs(i) <= minPx) {
                     minPx = Math.abs(i);
@@ -484,7 +484,7 @@ public class PlateUtil {
                 result = i;
             }
         }
-        System.err.println("错切校正像素值===>" + result);
+        log.info("错切校正像素值===>{}", result);
         return result;
     }
 
@@ -814,7 +814,7 @@ public class PlateUtil {
             result.addAll(f5.get());
             return result;
         } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
+            log.error("获取车牌图块集合失败", e);
         }
         return null;
     }

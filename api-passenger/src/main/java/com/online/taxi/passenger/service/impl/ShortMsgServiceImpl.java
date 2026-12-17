@@ -21,14 +21,16 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class ShortMsgServiceImpl implements ShortMsgService {
-	
+
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ShortMsgServiceImpl.class);
+
 	@Autowired
 	private SmsClient smsClient;
 	
 	@Override
 //    @Transactional(rollbackFor = Exception.class)
 	public ResponseResult send(String phoneNumber, String code) {
-		System.out.println("手机号和验证码："+phoneNumber+","+code);
+		log.info("手机号和验证码：{}", phoneNumber+","+code);
 		String serviceName = "SERVICE-SMS";
 		String url = "http://"+serviceName+"/send/alisms-template";
 		SmsSendRequest smsSendRequest = new SmsSendRequest();
@@ -51,11 +53,11 @@ public class ShortMsgServiceImpl implements ShortMsgService {
         try {
             result = smsClient.sendSms(smsSendRequest);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("调用短信服务失败", e);
             throw new RuntimeException("feign 异常");
         }
 
-        System.out.println("调用短信服务返回的结果"+JSONObject.fromObject(result));
+        log.info("调用短信服务返回的结果{}", JSONObject.fromObject(result));
 		return result;
 	}
 

@@ -8,6 +8,8 @@ import org.apache.commons.lang.StringUtils;
  */
 public class Sha1Util {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Sha1Util.class);
+
     /**
      * 将输入源 转换成 密文
      * @param src
@@ -23,6 +25,6 @@ public class Sha1Util {
     }
     
     public static void main(String[] args) {
-		System.out.println(encode("我"));
+        log.info("{}", encode("我"));
 	}
 }

@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrderServiceImpl implements OrderService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrderServiceImpl.class);
+
     @Autowired
     private OrderMapper mapper;
 
@@ -17,7 +19,7 @@ public class OrderServiceImpl implements OrderService {
         try {
             Thread.sleep(5000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("线程休眠被中断", e);
         }
         if (order.getStatus().intValue() == 0) {
             order.setStatus(1);

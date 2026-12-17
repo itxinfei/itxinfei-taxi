@@ -203,7 +203,7 @@ public class TimeMeter {
                             LocalDateTime realStart = totalSlice.getX().isAfter(currentSlice.getX()) ? totalSlice.getX() : currentSlice.getX();
                             distance = unit.requestTask.requestDistance(unit.carId, unit.cityCode, realStart, currentSlice.getY()).getDistance();
                         } catch (Exception e) {
-                            e.printStackTrace();
+                            log.error("获取计价距离失败", e);
                         }
                         break;
                     default:
