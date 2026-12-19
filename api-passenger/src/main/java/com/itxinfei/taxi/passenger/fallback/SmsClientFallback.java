@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.passenger.feign.SmsClient;
 /**
- * @author oi
+ * @author itxinfei
  */
 @Component
 public class SmsClientFallback implements SmsClient {

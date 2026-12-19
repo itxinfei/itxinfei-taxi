@@ -16,7 +16,7 @@ import com.itxinfei.taxi.passenger.service.VerificationCodeService;
 
 import jakarta.annotation.Resource;
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service
 public class VerificationCodeServiceImpl implements VerificationCodeService {

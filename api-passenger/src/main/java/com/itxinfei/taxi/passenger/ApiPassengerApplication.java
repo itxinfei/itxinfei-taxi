@@ -14,7 +14,7 @@ import com.itxinfei.taxi.passenger.annotation.ExcudeFeignConfig;
 
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @EnableDiscoveryClient
 @SpringBootApplication

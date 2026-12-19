@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.Map;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Data
 public class SmsTemplateDto {

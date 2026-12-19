@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.util.UUID;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class StudyService {
 

@@ -13,7 +13,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service("grabRedisRedissonRedLockLockService")
 public class GrabRedisRedissonRedLockLockServiceImpl implements GrabService {

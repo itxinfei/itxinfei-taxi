@@ -6,7 +6,7 @@ import com.itxinfei.taxi.service.TokenService;
 import java.util.Date;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class TokenServiceImpl implements TokenService {
 

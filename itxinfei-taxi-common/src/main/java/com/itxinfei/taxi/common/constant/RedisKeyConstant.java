@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.common.constant;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class RedisKeyConstant {
 

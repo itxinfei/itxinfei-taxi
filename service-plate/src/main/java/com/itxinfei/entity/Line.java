@@ -11,7 +11,7 @@ import org.opencv.core.Point;
 /**
  * 线段实体类
  * 也可以用来标记一条直线
- * @author heima
+ * @author itxinfei
  * @date 2020-12-07 13:37
  */
 @Data

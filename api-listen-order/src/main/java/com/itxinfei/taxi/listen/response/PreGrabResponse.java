@@ -3,7 +3,7 @@ package com.itxinfei.taxi.listen.response;
 import lombok.Data;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Data
 public class PreGrabResponse {

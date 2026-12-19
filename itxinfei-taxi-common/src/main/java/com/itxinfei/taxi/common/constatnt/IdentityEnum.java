@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 身份类型
  *
- * @author yueyi2019
+ * @author itxinfei
  */
 @Getter
 @AllArgsConstructor

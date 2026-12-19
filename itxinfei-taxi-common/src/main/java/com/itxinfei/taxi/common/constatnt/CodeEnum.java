@@ -3,7 +3,7 @@ package com.itxinfei.taxi.common.constatnt;
 /**
  * 通用枚举接口
  *
- * @author yueyi2019
+ * @author itxinfei
  * @date 2018/8/14
  */
 public interface CodeEnum {

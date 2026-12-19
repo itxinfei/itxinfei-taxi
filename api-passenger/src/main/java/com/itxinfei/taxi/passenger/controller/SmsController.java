@@ -19,7 +19,7 @@ import com.itxinfei.taxi.common.util.PhoneUtil;
 import com.itxinfei.taxi.passenger.service.ShortMsgService;
 import com.itxinfei.taxi.passenger.service.VerificationCodeService;
 /**
- * @author oi
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/sms")

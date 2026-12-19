@@ -10,7 +10,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service
 public class RenewGrabLockServiceImpl implements RenewGrabLockService {

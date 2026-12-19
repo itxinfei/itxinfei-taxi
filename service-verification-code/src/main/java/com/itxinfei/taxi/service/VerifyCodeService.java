@@ -3,7 +3,7 @@ package com.itxinfei.taxi.service;
 import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.common.dto.verificationcode.VerifyCodeResponse;
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface VerifyCodeService {
 

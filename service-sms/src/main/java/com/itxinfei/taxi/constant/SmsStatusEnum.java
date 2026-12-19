@@ -3,7 +3,7 @@ package com.itxinfei.taxi.constant;
 import lombok.Getter;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public enum SmsStatusEnum {
 

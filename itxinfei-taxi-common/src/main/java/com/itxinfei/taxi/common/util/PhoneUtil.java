@@ -7,7 +7,7 @@ import org.apache.commons.lang.StringUtils;
 
 /**
  * 	手机号工具类
- * @author oi
+ * @author itxinfei
  *
  */
 public class PhoneUtil {

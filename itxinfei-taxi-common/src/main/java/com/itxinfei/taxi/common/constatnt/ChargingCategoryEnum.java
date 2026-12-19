@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * 计价规则种类枚举
  *
- * @author yueyi2019
+ * @author itxinfei
  * @date 2018/8/14
  */
 @Getter

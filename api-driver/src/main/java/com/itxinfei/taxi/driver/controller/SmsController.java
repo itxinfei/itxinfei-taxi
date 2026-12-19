@@ -16,7 +16,7 @@ import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.driver.service.ShortMsgService;
 import com.itxinfei.taxi.driver.service.VerificationCodeService;
 /**
- * @author oi
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/sms")

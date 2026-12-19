@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.service;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface ConfigService {
     /**

@@ -5,7 +5,7 @@ import lombok.Getter;
 
 /**
  * 订单服务类型
- * @author yueyi2019
+ * @author itxinfei
  * @date 2018/10/22
  */
 @Getter

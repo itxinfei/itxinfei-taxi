@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.common.constatnt;
 
 /**
- * @author yueyi2019
+ * @author itxinfei
  * @date 2018/10/18
  */
 public interface OrderRuleNames {

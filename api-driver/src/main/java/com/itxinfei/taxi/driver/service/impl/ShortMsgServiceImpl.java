@@ -20,7 +20,7 @@ import com.itxinfei.taxi.driver.service.ShortMsgService;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.json.JSONObject;
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service
 @Slf4j

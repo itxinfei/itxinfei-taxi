@@ -12,7 +12,7 @@ import org.springframework.web.multipart.MultipartException;
 
 /**
  * 捕获RestController抛出的异常
- * @author heima
+ * @author itxinfei
  * @date 2018-09-06
  */
 @RestControllerAdvice

@@ -1,6 +1,6 @@
 package com.itxinfei.taxi.constant;
 /**
- * @author oi
+ * @author itxinfei
  */
 public class VerifyCodeConstant {
 	/**

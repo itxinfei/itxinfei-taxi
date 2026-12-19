@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.common.dto;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class BaseResponse {
 

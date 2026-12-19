@@ -3,7 +3,7 @@ package com.itxinfei.enumtype;
 
 /**
  * 车牌颜色
- * @author yuxue
+ * @author itxinfei
  * @date 2020-05-08 12:38
  */
 public enum PlateColor {

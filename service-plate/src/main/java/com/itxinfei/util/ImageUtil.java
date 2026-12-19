@@ -15,7 +15,7 @@ import java.util.Vector;
 /**
  * 图片处理工具类
  * 将原图，经过算法处理，得到车牌的图块
- * @author heima
+ * @author itxinfei
  * @date 2020-05-18 12:07
  */
 public class ImageUtil {

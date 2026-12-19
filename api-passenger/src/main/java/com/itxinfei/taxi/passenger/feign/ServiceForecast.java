@@ -13,7 +13,7 @@ import com.itxinfei.taxi.passenger.feign.config.FeignAuthConfiguration;
 
 /**
  * 
- * @author oi
+ * @author itxinfei
  *
  */
 //@FeignClient(name = "service-valuation",configuration = FeignAuthConfiguration.class)

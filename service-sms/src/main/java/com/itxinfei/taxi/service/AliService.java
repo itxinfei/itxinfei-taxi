@@ -4,7 +4,7 @@ package com.itxinfei.taxi.service;
 import com.itxinfei.taxi.common.dto.sms.SmsSendRequest;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface AliService {
     /**

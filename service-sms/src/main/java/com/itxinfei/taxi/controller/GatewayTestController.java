@@ -19,7 +19,7 @@ import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Slf4j
 @RestController

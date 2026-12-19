@@ -6,7 +6,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @EnableDiscoveryClient
 @SpringBootApplication

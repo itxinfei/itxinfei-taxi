@@ -3,7 +3,7 @@ package com.itxinfei.taxi.common.dto.order;
 import lombok.Data;
 /**
  * 
- * @author oi
+ * @author itxinfei
  *
  */
 @Data

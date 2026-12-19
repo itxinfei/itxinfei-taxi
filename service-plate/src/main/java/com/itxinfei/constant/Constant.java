@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * 系统常量
- * @author heima
+ * @author itxinfei
  * @date 2018-09-07
  */
 public class Constant {

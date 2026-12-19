@@ -5,7 +5,7 @@ import com.itxinfei.taxi.common.dto.ResponseResult;
 import java.util.List;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface DispatchService {
 

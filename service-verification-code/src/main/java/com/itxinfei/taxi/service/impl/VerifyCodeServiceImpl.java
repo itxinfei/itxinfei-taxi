@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service
 public class VerifyCodeServiceImpl implements VerifyCodeService {

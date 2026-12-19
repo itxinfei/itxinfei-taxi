@@ -4,7 +4,7 @@ import com.itxinfei.taxi.service.ConfigService;
 import org.springframework.stereotype.Service;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service
 public class ConfigServiceImpl implements ConfigService {

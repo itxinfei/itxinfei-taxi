@@ -125,7 +125,7 @@ public class OssFileUploadService {
      * @param path 图片路径
      * @return
      * @Descriptionmap 将图片文件转化为字节数组字符串，并对其进行Base64编码处理
-     * @author temdy
+     * @author itxinfei
      * @Date 2015-01-26
      */
     public static String imageToBase64(String path) {
@@ -148,7 +148,7 @@ public class OssFileUploadService {
      * @param path   图片路径
      * @return
      * @Descriptionmap 对字节数组字符串进行Base64解码并生成图片
-     * @author temdy
+     * @author itxinfei
      * @Date 2015-01-26
      */
     public static boolean base64ToImage(String base64, String path) {

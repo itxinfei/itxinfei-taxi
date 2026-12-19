@@ -15,7 +15,7 @@ import com.itxinfei.taxi.order.service.GrabService;
 import com.itxinfei.taxi.order.service.OrderService;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service("grabRedisLockService")
 public class GrabRedisLockServiceImpl implements GrabService {

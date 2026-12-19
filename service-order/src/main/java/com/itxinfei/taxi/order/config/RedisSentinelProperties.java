@@ -6,7 +6,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Component
 @ConfigurationProperties(prefix = "sentinel")

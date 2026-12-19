@@ -2,7 +2,7 @@ package com.itxinfei.enumtype;
 
 /**
  * 
- * @author yuxue
+ * @author itxinfei
  * @date 2020-10-13 14:50
  */
 public enum PlateHSV {

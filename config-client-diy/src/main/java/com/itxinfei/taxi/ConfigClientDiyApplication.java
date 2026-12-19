@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.web.client.RestTemplate;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @SpringBootApplication
 public class ConfigClientDiyApplication {

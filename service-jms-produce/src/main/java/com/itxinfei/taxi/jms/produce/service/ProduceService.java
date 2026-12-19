@@ -3,7 +3,7 @@ package com.itxinfei.taxi.jms.produce.service;
 import jakarta.jms.Destination;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface ProduceService {
 

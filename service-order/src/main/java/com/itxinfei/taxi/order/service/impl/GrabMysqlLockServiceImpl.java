@@ -10,7 +10,7 @@ import com.itxinfei.taxi.order.service.GrabService;
 import com.itxinfei.taxi.order.service.OrderService;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Service("grabMysqlLockService")
 public class GrabMysqlLockServiceImpl implements GrabService {

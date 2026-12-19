@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * @author yueyi2019
+ * @author itxinfei
  * 订单状态
  */
 @Getter

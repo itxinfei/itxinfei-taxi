@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutionException;
 
 /**
  * 车牌处理工具类 车牌切图按字符分割 字符识别
- * @author heima
+ * @author itxinfei
  * @date 2020-05-28 15:11
  */
 public class PlateUtil {

@@ -13,7 +13,7 @@ import com.itxinfei.taxi.common.dto.ResponseResult;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.json.JSONObject;
 /**
- * @author oi
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/send")

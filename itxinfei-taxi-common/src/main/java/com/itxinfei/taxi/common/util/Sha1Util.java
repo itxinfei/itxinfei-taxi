@@ -4,7 +4,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang.StringUtils;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class Sha1Util {
 

@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @Data
 public class SmsSendRequest{

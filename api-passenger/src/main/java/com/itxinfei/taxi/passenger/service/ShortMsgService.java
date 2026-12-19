@@ -2,7 +2,7 @@ package com.itxinfei.taxi.passenger.service;
 
 import com.itxinfei.taxi.common.dto.ResponseResult;
 /**
- * @author oi
+ * @author itxinfei
  */
 public interface ShortMsgService {
 	/**

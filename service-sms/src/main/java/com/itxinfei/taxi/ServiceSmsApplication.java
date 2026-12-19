@@ -6,7 +6,7 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @EnableDiscoveryClient
 @MapperScan("com.itxinfei.taxi.dao.mapper")

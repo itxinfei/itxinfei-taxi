@@ -6,7 +6,7 @@ import org.opencv.core.Rect;
 
 /**
  * 车牌字符识别结果
- * @author heima
+ * @author itxinfei
  * @date 2020-11-14 21:29
  */
 

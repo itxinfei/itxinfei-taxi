@@ -2,7 +2,7 @@ package com.itxinfei.taxi.passenger.feign.request;
 
 import lombok.Data;
 /**
- * @author oi
+ * @author itxinfei
  */
 @Data
 public class CodeVerifyRequest {

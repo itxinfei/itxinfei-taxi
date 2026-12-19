@@ -12,7 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 public class JwtUtil {
 

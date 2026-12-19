@@ -7,7 +7,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import de.codecentric.boot.admin.server.config.EnableAdminServer;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 @SpringBootApplication
 @EnableAdminServer

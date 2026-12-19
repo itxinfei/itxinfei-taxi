@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.request;
 
 /**
- * @author oi
+ * @author itxinfei
  */
 
 

@@ -2,7 +2,7 @@ package com.itxinfei.exception;
 
 /**
  * 系统错误提示
- * @author yuxue
+ * @author itxinfei
  * @date 2018-09-07
  */
 public enum ErrorEnum {
