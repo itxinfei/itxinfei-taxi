@@ -44,7 +44,7 @@ mybatis:
   config-location: classpath:mybatis/mybatis.cfg.xml
   #定义所有操作类的别名所在包
   # type-aliases-package 在 Boot 4 嵌套 jar 下会因同一类被两个 ClassLoader 载入而重复注册别名，mapper 已用全限定类名，故关闭
-  # type-aliases-package: com.online.taxi.common
+  # type-aliases-package: com.itxinfei.taxi.common
   #所有的mapper映射文件
   mapper-locations:
     - classpath:mybatis/mapper/*.xml

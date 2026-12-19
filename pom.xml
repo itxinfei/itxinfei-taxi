@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.online.taxi</groupId>
+    <groupId>com.itxinfei.taxi</groupId>
     <artifactId>itxinfei-taxi</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>

@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.online.taxi</groupId>
+        <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
@@ -36,7 +36,7 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.online.taxi</groupId>
+            <groupId>com.itxinfei.taxi</groupId>
             <artifactId>itxinfei-taxi-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <exclusions>

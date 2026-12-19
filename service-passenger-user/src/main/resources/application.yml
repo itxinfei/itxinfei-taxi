@@ -26,7 +26,7 @@ mybatis:
 #  #mybatis配置文件所在路径
 #  config-location: classpath:mybatis/mybatis.cfg.xml
 #  #定义所有操作类的别名所在包
-#  type-aliases-package: com.online.taxi.common
+#  type-aliases-package: com.itxinfei.taxi.common
   #所有的mapper映射文件
   mapper-locations:
     - classpath:mybatis/mapper/*.xml

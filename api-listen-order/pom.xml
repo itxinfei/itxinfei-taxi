@@ -4,13 +4,13 @@
     <modelVersion>4.0.0</modelVersion>
 
         <parent>
-        <groupId>com.online.taxi</groupId>
+        <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.online.taxi</groupId>
+    <groupId>com.itxinfei.taxi</groupId>
     <artifactId>api-listen-order</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>api-listen-order</name>
@@ -46,7 +46,7 @@
         </dependency>
         <!-- 引用自定义通用组件 -->
         <dependency>
-            <groupId>com.online.taxi</groupId>
+            <groupId>com.itxinfei.taxi</groupId>
             <artifactId>itxinfei-taxi-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>

@@ -34,7 +34,7 @@ feign:
       service-valuation: 
         
 #        request-interceptors:
-#        - com.online.taxi.passenger.feign.interceptor.MyBasicAuthRequestInterceptor
+#        - com.itxinfei.taxi.passenger.feign.interceptor.MyBasicAuthRequestInterceptor
         connect-timeout: 5000
         read-timeout: 5000
         logger-level: basic
@@ -67,7 +67,7 @@ management:
 logging:
   level:
     org.springframework: DEBUG
-    com.online.taxi.passenger.feign.ServiceForecast: debug
+    com.itxinfei.taxi.passenger.feign.ServiceForecast: debug
 
 ---
 # Nacos 注册中心（统一 192.168.20.88）

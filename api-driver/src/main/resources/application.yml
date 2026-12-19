@@ -30,7 +30,7 @@ spring:
 #  ribbon:  
 #    NFLoadBalancerRuleClassName: com.netflix.loadbalancer.RandomRule
     # 自定义负载策略
-#    NFLoadBalancerRuleClassName: com.online.taxi.driver.ribbonconfig.MsbRandomRule
+#    NFLoadBalancerRuleClassName: com.itxinfei.taxi.driver.ribbonconfig.MsbRandomRule
     
 #service-valuation: 
 #  ribbon: 

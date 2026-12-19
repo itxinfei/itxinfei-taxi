@@ -6,13 +6,13 @@
 
 
 	    <parent>
-        <groupId>com.online.taxi</groupId>
+        <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 	
-	<groupId>com.online.taxi</groupId>
+	<groupId>com.itxinfei.taxi</groupId>
 	<artifactId>cloud-admin</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>cloud-admin</name>

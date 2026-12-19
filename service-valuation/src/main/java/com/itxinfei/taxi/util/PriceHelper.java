@@ -1,0 +1,102 @@
+package com.itxinfei.taxi.util;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Arrays;
+
+/**
+ * 价格计算帮助类
+ */
+public class PriceHelper {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PriceHelper.class);
+
+    /**
+     * 加法运算
+     *
+     * @param a     数值a
+     * @param value 其他数值
+     * @return 和值
+     */
+    public static BigDecimal add(BigDecimal a, BigDecimal... value) {
+        BigDecimal result = null;
+        try {
+            result = resetScale(Arrays.stream(value).reduce(a, BigDecimal::add));
+        } catch (Exception e) {
+            log.error("BigDecimal加法运算失败", e);
+        }
+        return result;
+    }
+
+    /**
+     * 减法运算
+     *
+     * @param a     数值a
+     * @param value 其他数值
+     * @return 差值
+     */
+    public static BigDecimal subtract(BigDecimal a, BigDecimal... value) {
+        BigDecimal result = null;
+        try {
+            result = resetScale(Arrays.stream(value).reduce(a, BigDecimal::subtract).max(BigDecimal.ZERO));
+        } catch (Exception e) {
+            log.error("BigDecimal减法运算失败", e);
+        }
+        return result;
+    }
+
+    /**
+     * 减法运算
+     *
+     * @param a     数值a
+     * @param value 其他数值
+     * @return 差值
+     */
+    public static BigDecimal subtract(double a, double... value) {
+        return subtract(BigDecimal.valueOf(a), Arrays.stream(value).mapToObj(BigDecimal::valueOf).toArray(BigDecimal[]::new));
+    }
+
+    /**
+     * 乘法运算
+     *
+     * @param a 数值a
+     * @param b 数值n
+     * @return 乘积
+     */
+    public static BigDecimal multiply(BigDecimal a, double b) {
+        BigDecimal result = null;
+        try {
+            result = resetScale(a.multiply(BigDecimal.valueOf(b)));
+        } catch (Exception e) {
+            log.error("BigDecimal乘法运算失败", e);
+        }
+        return result;
+    }
+
+    /**
+     * 大小比较
+     *
+     * @param a 数值a
+     * @param b 数值b
+     * @return a与b中较小的数值
+     */
+    public static BigDecimal min(BigDecimal a, BigDecimal b) {
+        return resetScale(a.min(b));
+    }
+
+    /**
+     * 精度设置
+     *
+     * @param value 数值
+     * @return 精度设置后的数值
+     */
+    public static BigDecimal resetScale(BigDecimal value) {
+        BigDecimal result = null;
+        try {
+            result = value.setScale(2, RoundingMode.DOWN);
+        } catch (Exception e) {
+            log.error("BigDecimal精度设置失败", e);
+        }
+        return result;
+    }
+}

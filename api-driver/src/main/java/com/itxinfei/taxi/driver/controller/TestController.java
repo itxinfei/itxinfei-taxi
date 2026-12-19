@@ -1,0 +1,65 @@
+package com.itxinfei.taxi.driver.controller;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.itxinfei.taxi.driver.request.HelloRequest;
+
+import lombok.extern.slf4j.Slf4j;
+
+@RestController
+@RequestMapping("/test")
+@Slf4j
+public class TestController {
+	
+	@Value("${server.port}")
+	String port;
+	
+	@RequestMapping("/hello")
+	public String hello(@RequestParam String name, @RequestParam  Integer age) {
+		log.info("api driver 参数：name：{},age:{}",name,age);
+		return "api-driver-hello:"+port;
+	}
+	
+	@RequestMapping("/admin")
+	public String admin() {
+	    StringBuilder b = new StringBuilder();
+        for (int i = 0; i < 500; i++) {
+            byte[] by = new byte[1024 * 1024 * 50];//50m
+
+            b.append(by);
+
+
+        }
+        log.info("debug");
+        try {
+            Thread.sleep(100000);
+        } catch (InterruptedException e) {
+            log.error("线程休眠被中断", e);
+        }
+        return "api-driver-admin:"+port;
+	}
+	
+	@RequestMapping("/token")
+	public String cookie(HttpServletRequest req) {
+		String token = req.getHeader("token");
+		log.info("token:{}", token);
+		
+		return "api-driver-token:"+token;
+	}
+	
+	@RequestMapping("/auth")
+	public String auth(HttpServletRequest req) {
+		String token = req.getHeader("token");
+		log.info("auth token:{}", token);
+		
+		return "api-driver-auth:"+token;
+	}
+	
+}
+
