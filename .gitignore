@@ -57,3 +57,8 @@ target/
 
 # service-plate 的 OpenCV Java 桥接包必须随仓库分发，否则克隆后无法编译（上方 *.jar 会误伤）
 !/service-plate/lib/opencv-401.jar
+
+# --- 本机环境变量（.env.production / .env.development 仍需提交）---
+.env
+.env.local
+.env.*.local
