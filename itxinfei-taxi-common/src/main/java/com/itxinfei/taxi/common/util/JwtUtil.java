@@ -19,9 +19,24 @@ public class JwtUtil {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JwtUtil.class);
 
     /**
-     * 密钥，仅服务端存储
+     * 密钥，仅服务端存储。
+     * 只从运行环境读取：JVM 参数 -Ditxinfei.taxi.jwt-secret → 环境变量 ITXINFEI_TAXI_JWT_SECRET。
+     * 两者都没有时直接失败，不静默降级。
      */
-    private static final String SECRET = "ko346134h_we]rg3in_yip1!";
+    private static final String SECRET = resolveSecret();
+
+    private static String resolveSecret() {
+        String v = System.getProperty("itxinfei.taxi.jwt-secret");
+        if (v == null || v.isEmpty()) {
+            v = System.getenv("ITXINFEI_TAXI_JWT_SECRET");
+        }
+        if (v == null || v.isEmpty()) {
+            throw new IllegalStateException(
+                    "缺少 JWT 签名密钥：请设置环境变量 ITXINFEI_TAXI_JWT_SECRET，"
+                            + "或 JVM 参数 -Ditxinfei.taxi.jwt-secret");
+        }
+        return v;
+    }
 
     /**
      * 由原始密钥派生 64 字节签名密钥（HS512 要求密钥长度不小于 512 位）
