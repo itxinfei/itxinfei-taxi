@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.1</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -38,7 +38,7 @@
         <dependency>
             <groupId>com.itxinfei.taxi</groupId>
             <artifactId>itxinfei-taxi-common</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.1</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.springframework.boot</groupId>

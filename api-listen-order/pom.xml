@@ -6,13 +6,13 @@
         <parent>
         <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.1</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>com.itxinfei.taxi</groupId>
     <artifactId>api-listen-order</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.1</version>
     <name>api-listen-order</name>
     <description>Demo project for Spring Boot</description>
 
@@ -48,7 +48,7 @@
         <dependency>
             <groupId>com.itxinfei.taxi</groupId>
             <artifactId>itxinfei-taxi-common</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.1</version>
         </dependency>
     </dependencies>
 	<build>

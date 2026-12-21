@@ -6,13 +6,13 @@
 	    <parent>
         <groupId>com.itxinfei.taxi</groupId>
         <artifactId>itxinfei-taxi</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.1</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
 	<groupId>com.itxinfei.taxi</groupId>
 	<artifactId>service-wallet</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.1</version>
 	<name>service-wallet</name>
 	<description>Demo project for Spring Boot</description>
 

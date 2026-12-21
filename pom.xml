@@ -13,7 +13,7 @@
 
     <groupId>com.itxinfei.taxi</groupId>
     <artifactId>itxinfei-taxi</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.1</version>
     <packaging>pom</packaging>
     <name>itxinfei-taxi-parent</name>
     <description>心飞网约车（Spring Boot 4.0.10 / JDK 25）</description>
