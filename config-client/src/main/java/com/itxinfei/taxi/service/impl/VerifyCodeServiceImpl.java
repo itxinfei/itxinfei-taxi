@@ -6,7 +6,7 @@ import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.common.dto.verificationcode.VerifyCodeResponse;
 import com.itxinfei.taxi.constant.VerifyCodeConstant;
 import com.itxinfei.taxi.service.VerifyCodeService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.BoundValueOperations;
 import org.springframework.data.redis.core.RedisTemplate;

@@ -12,7 +12,7 @@ import com.itxinfei.taxi.dao.entity.ServiceSmsRecord;
 import com.itxinfei.taxi.dao.entity.ServiceSmsTemplate;
 import com.itxinfei.taxi.common.dto.sms.SmsSendRequest;
 import com.itxinfei.taxi.common.dto.sms.SmsTemplateDto;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
