@@ -58,7 +58,7 @@
         <redisson.version>4.8.0</redisson.version>
         <!-- Boot Admin 4.0 线最高 4.0.4（Boot 4.0 只能用 4.0.x，4.1.x 在 Boot 4.0.10 下 NoClassDefFoundError） -->
         <spring-boot-admin.version>4.0.4</spring-boot-admin.version>
-        <jjwt.version>0.12.6</jjwt.version>
+        <jjwt.version>0.13.0</jjwt.version>
         <aliyun-oss.version>3.18.2</aliyun-oss.version>
         <json-lib.version>2.4</json-lib.version>
             <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
