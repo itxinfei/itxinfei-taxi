@@ -12,9 +12,7 @@
 
     <artifactId>service-map</artifactId>
 
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-    </properties></project>
+    <!-- 编译版本继承父 POM 的 java.version（25），不再单独压到 8 -->
+</project>
 
 
