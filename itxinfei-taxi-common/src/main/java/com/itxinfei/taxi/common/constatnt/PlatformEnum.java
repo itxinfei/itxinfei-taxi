@@ -3,7 +3,7 @@ package com.itxinfei.taxi.common.constatnt;
 import lombok.Getter;
 
 /**
- * @Author: yueyi2019
+ * @Author: itxinfei
  */
 @Getter
 public enum PlatformEnum {
