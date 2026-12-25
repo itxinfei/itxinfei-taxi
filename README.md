@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-taxi/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/app/"><b>📱 乘客端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-taxi/demo/driver/"><b>🚕 司机端演示</b></a>
+  <a href="https://itxinfei-taxi.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/app/"><b>📱 乘客端演示</b></a> ·
+  <a href="https://itxinfei-taxi.pages.dev/demo/driver/"><b>🚕 司机端演示</b></a>
 </p>
 
 <p align="center">
