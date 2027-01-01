@@ -3,7 +3,7 @@ package com.itxinfei.taxi.driver.service;
 import com.itxinfei.taxi.common.dto.ResponseResult;
 /**
  * 	验证码服务
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public interface VerificationCodeService {

@@ -3,7 +3,7 @@ package com.itxinfei.exception;
 
 /**
  * 自定义runtime异常
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2018-09-07
  */
 public class ResultReturnException extends RuntimeException {

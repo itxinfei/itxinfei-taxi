@@ -3,7 +3,7 @@ package com.itxinfei.taxi.common.constatnt;
 import lombok.Getter;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 public enum BusinessInterfaceStatus implements CodeEnum {

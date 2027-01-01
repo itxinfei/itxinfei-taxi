@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 /**
  * 返回值封装模型类
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2018-09-07
  */
 public class Result extends HashMap<String, Object> {

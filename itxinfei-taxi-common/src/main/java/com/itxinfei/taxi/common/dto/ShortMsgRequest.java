@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class ShortMsgRequest {

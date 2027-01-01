@@ -5,7 +5,7 @@ import lombok.Data;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class LoginRequest {

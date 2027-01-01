@@ -3,7 +3,7 @@ package com.itxinfei.taxi.common.constant;
 import lombok.Getter;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public enum CommonStatusEnum {
 	

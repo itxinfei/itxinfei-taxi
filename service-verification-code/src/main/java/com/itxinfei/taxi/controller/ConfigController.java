@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 /**测试获取属性的类
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RefreshScope
 @RestController

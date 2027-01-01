@@ -17,7 +17,7 @@ import net.sf.json.JSONObject;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 public class ShortMsgServiceImpl implements ShortMsgService {

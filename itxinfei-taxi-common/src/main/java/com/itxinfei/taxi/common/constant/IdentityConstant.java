@@ -1,7 +1,7 @@
 package com.itxinfei.taxi.common.constant;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class IdentityConstant {
     /**

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.request.CodeVerifyRequest;
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController
 @RequestMapping("/verify-code")

@@ -13,7 +13,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Component
 public class RedisConfig {

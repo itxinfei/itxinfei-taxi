@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.concurrent.TimeUnit;
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 public class VerifyCodeServiceImpl implements VerifyCodeService {

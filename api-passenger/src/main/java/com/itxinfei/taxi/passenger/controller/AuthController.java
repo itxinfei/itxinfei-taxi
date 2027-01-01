@@ -12,7 +12,7 @@ import com.itxinfei.taxi.common.dto.ResponseResult;
 import com.itxinfei.taxi.passenger.request.UserAuthRequest;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController
 @RequestMapping("/auth")

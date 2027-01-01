@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * 用于生成ID的工具类
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2020-10-12 11:16
  */
 public class GenerateIdUtil {
