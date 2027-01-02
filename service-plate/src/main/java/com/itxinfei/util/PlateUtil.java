@@ -272,7 +272,7 @@ public class PlateUtil {
         Imgproc.cvtColor(inMat, gray, Imgproc.COLOR_BGR2GRAY);
         ImageUtil.gaussianBlur(gray, gray);
 
-        // 图像进行二值化 // 图像二值化阈值选取--未完成heima
+        // 图像进行二值化 // 图像二值化阈值选取
         Mat threshold = new Mat();
         switch (color) {
         case BLUE:
